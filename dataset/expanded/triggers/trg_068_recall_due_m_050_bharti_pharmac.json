@@ -1,0 +1,28 @@
+{
+  "id": "trg_068_recall_due_m_050_bharti_pharmac",
+  "scope": "customer",
+  "kind": "recall_due",
+  "source": "internal",
+  "merchant_id": "m_050_bharti_pharmacie_chennai",
+  "customer_id": "c_199_saanvi_for_m_050_bharti_pharmacie_chennai",
+  "payload": {
+    "service_due": "BP monitoring",
+    "last_service_date": "2025-11-03",
+    "due_date": "2026-05-10",
+    "days_since_last_visit": 181,
+    "available_slots": [
+      {
+        "iso": "2026-05-09T10:00:00+05:30",
+        "label": "Sat 9 May, 10am"
+      },
+      {
+        "iso": "2026-05-10T11:00:00+05:30",
+        "label": "Sun 10 May, 11am"
+      }
+    ],
+    "customer_name": "Saanvi"
+  },
+  "urgency": 3,
+  "suppression_key": "recall_due:m_050_bharti_pharmacie_chennai:gen_68",
+  "expires_at": "2026-06-30T00:00:00Z"
+}

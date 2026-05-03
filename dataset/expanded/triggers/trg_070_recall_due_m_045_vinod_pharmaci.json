@@ -1,0 +1,28 @@
+{
+  "id": "trg_070_recall_due_m_045_vinod_pharmaci",
+  "scope": "customer",
+  "kind": "recall_due",
+  "source": "internal",
+  "merchant_id": "m_045_vinod_pharmacie_mumbai",
+  "customer_id": "c_180_diya_for_m_045_vinod_pharmacie_mumbai",
+  "payload": {
+    "service_due": "health checkup",
+    "last_service_date": "2025-11-03",
+    "due_date": "2026-05-10",
+    "days_since_last_visit": 181,
+    "available_slots": [
+      {
+        "iso": "2026-05-05T09:00:00+05:30",
+        "label": "Tue 5 May, 9am"
+      },
+      {
+        "iso": "2026-05-07T09:00:00+05:30",
+        "label": "Thu 7 May, 9am"
+      }
+    ],
+    "customer_name": "Diya"
+  },
+  "urgency": 3,
+  "suppression_key": "recall_due:m_045_vinod_pharmacie_mumbai:gen_70",
+  "expires_at": "2026-06-30T00:00:00Z"
+}

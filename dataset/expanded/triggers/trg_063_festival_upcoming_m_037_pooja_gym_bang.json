@@ -1,0 +1,20 @@
+{
+  "id": "trg_063_festival_upcoming_m_037_pooja_gym_bang",
+  "scope": "merchant",
+  "kind": "festival_upcoming",
+  "source": "external",
+  "merchant_id": "m_037_pooja_gym_bangalore",
+  "customer_id": null,
+  "payload": {
+    "festival": "Akshaya Tritiya",
+    "date": "2026-05-02",
+    "days_until": 7,
+    "your_customers": 387,
+    "category_relevance": [
+      "gyms"
+    ]
+  },
+  "urgency": 1,
+  "suppression_key": "festival_upcoming:m_037_pooja_gym_bangalore:gen_63",
+  "expires_at": "2026-06-30T00:00:00Z"
+}

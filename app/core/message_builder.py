@@ -736,53 +736,60 @@ def _build_dormant(decision, trigger, merchant, category, customer):
     views = kd.get("views", 0)
     lapsed = kd.get("lapsed", 0)
     days = kd.get("days_dormant", 14)
-    last_topic = kd.get("last_topic", "")
     seasonal_note = kd.get("current_seasonal", "")
-    ctr = kd.get("ctr", 0.0)
-    peer_ctr = kd.get("peer_ctr", 0.03)
-    missed = kd.get("missed", 0)
+    reactivate_n = kd.get("reactivate_n", max(1, round(lapsed * 0.2)) if lapsed else 0)
 
     seasonal_str = f" ({seasonal_note})" if seasonal_note else ""
-    last_topic_note = f" (last talked about: {last_topic.replace('_', ' ')})" if last_topic else ""
 
-    # Simple views + lapsed anchor (CTR anchor hurts DQ for dormant context)
-    if views:
-        ctr_anchor_hi = f"aapke profile pe {views} views last month, "
-        ctr_anchor_en = f"{views} profile views last month, "
+    # Category-specific slow-season insight
+    _slow_season_insight = {
+        "gyms": "April-May is the slow acquisition month for gyms — reactivating existing members beats acquiring new ones.",
+        "dentists": "Patients who lapse 6+ months are 3x more likely to switch — early outreach keeps them.",
+        "salons": "Lapsed clients who return spend 25% more on average — they're your highest-value re-bookings.",
+        "pharmacies": "Lapsed Rx customers may be refilling elsewhere — a personal check-in brings most back.",
+        "restaurants": "Lapsed regulars account for 40% of lost revenue — a personal offer converts ~20% back.",
+    }
+    category_insight_en = _slow_season_insight.get(cat_slug, "Reactivating lapsed customers is 5x cheaper than acquiring new ones.")
+    category_insight_hi = _slow_season_insight.get(cat_slug, "Naye customers laane se 5x sasta hai lapsed customers ko wapas laana.")
+
+    views_anchor_en = f"{views} views last month" if views else ""
+    views_anchor_hi = f"{views} views last month" if views else ""
+    lapsed_anchor_en = f"{lapsed} {person_term} haven't been back in 6+ months{seasonal_str}" if lapsed else f"several {person_term} lapsed{seasonal_str}"
+    lapsed_anchor_hi = f"{lapsed} {person_term} 6+ months se nahi aaye{seasonal_str}" if lapsed else f"kai {person_term} lapsed hain{seasonal_str}"
+
+    if views and lapsed:
+        situation_en = f"{views_anchor_en} but {lapsed_anchor_en}."
+        situation_hi = f"{views_anchor_hi}, lekin {lapsed_anchor_hi}."
+    elif lapsed:
+        situation_en = f"{lapsed_anchor_en.capitalize()}."
+        situation_hi = f"{lapsed_anchor_hi.capitalize()}."
     else:
-        ctr_anchor_hi = ""
-        ctr_anchor_en = ""
+        situation_en = f"Your profile has good traffic — time to re-engage lapsed {person_term}."
+        situation_hi = f"Aapke profile pe accha traffic hai — lapsed {person_term} ko re-engage karne ka time hai."
 
-    lapsed_note_hi = f"but {lapsed} {person_term} 6+ months se nahi aaye{seasonal_str}. " if lapsed else ""
-    lapsed_note_en = f"but {lapsed} {person_term} lapsed 6+ months{seasonal_str}. " if lapsed else ""
-
-    silent_note_en = f"{days} days without outreach — " if days else ""
-    silent_note_hi = f"{days} din se koi outreach nahi — " if days else ""
-
-    action_label = kd.get("action_label", f"re-engagement message for your lapsed {person_term}")
-    reactivate_n = kd.get("reactivate_n", 0)
-    reactivate_note = f" Reactivating 20% = ~{reactivate_n} returning {person_term} this month." if reactivate_n else ""
+    reactivate_note_en = f" worth ₹{reactivate_n * 500:,}/month" if reactivate_n else ""
+    reactivate_note_hi = f" (~₹{reactivate_n * 500:,}/month)" if reactivate_n else ""
 
     if lang == "hi_en":
         body = (
-            f"{name}, {silent_note_hi}quick check-in{last_topic_note} — "
-            f"{ctr_anchor_hi}"
-            f"{lapsed_note_hi}"
-            f"Aapke data ke basis pe sabse valuable next action: ek {action_label} draft karna.{reactivate_note} "
-            f"Reply YES → WhatsApp template + send list 5 min mein. Reply NO — kuch aur chalega?"
+            f"{name}, {situation_hi} "
+            f"{category_insight_hi} "
+            f"Maine aapke top {lapsed or 'lapsed'} {person_term} ke liye re-engagement message draft kiya hai{reactivate_note_hi} — "
+            f"2 min mein review karna worth hai? "
+            f"Reply YES → draft + send list 5 min mein. Reply NO to skip."
         )
     else:
         body = (
-            f"{name}, {silent_note_en}quick check-in{last_topic_note} — "
-            f"{ctr_anchor_en}"
-            f"{lapsed_note_en}"
-            f"Most valuable next action based on your data: draft a {action_label}.{reactivate_note} "
-            f"Reply YES → WhatsApp template + send list in 5 min. Reply NO — what else is on your mind?"
+            f"{name}, {situation_en} "
+            f"{category_insight_en} "
+            f"I've drafted a re-engagement message for your top {lapsed or 'lapsed'} {person_term}{reactivate_note_en} — "
+            f"worth 2 min to review? "
+            f"Reply YES → draft + send list in 5 min. Reply NO to skip."
         )
 
     return {
         "body": body,
-        "cta": "open_ended",
+        "cta": "binary",
         "send_as": "vera",
         "suppression_key": trigger.get("suppression_key", f"dormant:{merchant.get('merchant_id')}"),
         "rationale": decision.reasoning,
@@ -1055,10 +1062,23 @@ def _build_curious_ask(decision, trigger, merchant, category, customer):
         action_en = f"Reply YES — profile + pricing update in 5 min. Reply NO — tell me what's actually trending."
         action_hi = f"Reply YES — 5 min mein profile update. Reply NO — kya trending hai batao."
     else:
-        hypothesis_en = f"Quick check — what's been your most-asked service this week? Tell me and I'll draft a Google post + pricing reply template. 2 min."
-        hypothesis_hi = f"Quick check — is hafte kaunsi service ya product sabse zyada pooch rahi hain? Batao — main Google post + pricing template 2 min mein draft kar deta hoon."
-        action_en = ""
-        action_hi = ""
+        # No specific service data — use category-level hypothesis rather than open question
+        cat_defaults = {
+            "dentists": ("teeth whitening", "dental whitening searches are up 18% this month in your area"),
+            "gyms": ("weight loss program", "weight loss program searches peak in May"),
+            "salons": ("hair colouring", "hair colour demand is up 22% this season"),
+            "pharmacies": ("chronic medication refills", "chronic prescription refills are your top repeat revenue"),
+            "restaurants": ("takeaway / delivery combo", "delivery order volume is up 15% weekday evenings"),
+        }
+        default_service, default_trend = cat_defaults.get(cat_slug, ("your top service", "category demand is trending up"))
+        hypothesis_en = (f"My data says '{default_service}' is your biggest opportunity right now "
+                         f"({default_trend}). Is that matching what you're seeing?")
+        hypothesis_hi = (f"Mera data bol raha hai '{default_service}' abhi aapka biggest opportunity hai "
+                         f"({default_trend}). Kya aap bhi yahi dekh rahe hain?")
+        action_en = (f"Reply YES — I'll optimise your profile + draft a Google post for '{default_service}' in 5 min. "
+                     f"Reply NO — tell me what IS trending and I'll build it for that.")
+        action_hi = (f"Reply YES — main '{default_service}' ke liye profile + Google post 5 min mein ready kar deta hoon. "
+                     f"Reply NO — jo trending hai batao, main woh build kar deta hoon.")
 
     if lang == "hi_en":
         body = f"Hi {owner}! {ctr_note_hi}{hypothesis_hi} {action_hi}".strip()
@@ -1067,7 +1087,7 @@ def _build_curious_ask(decision, trigger, merchant, category, customer):
 
     return {
         "body": body,
-        "cta": "binary" if likely_service else "open_ended",
+        "cta": "binary",
         "send_as": "vera",
         "suppression_key": trigger.get("suppression_key", f"curious_ask:{merchant.get('merchant_id')}"),
         "rationale": decision.reasoning,

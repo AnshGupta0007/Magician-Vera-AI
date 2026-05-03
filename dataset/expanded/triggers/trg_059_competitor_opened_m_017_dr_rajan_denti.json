@@ -1,0 +1,21 @@
+{
+  "id": "trg_059_competitor_opened_m_017_dr_rajan_denti",
+  "scope": "merchant",
+  "kind": "competitor_opened",
+  "source": "external",
+  "merchant_id": "m_017_dr_rajan_dentist_mumbai",
+  "customer_id": null,
+  "payload": {
+    "competitor_name": "SmileCare Dental",
+    "distance_km": 1.8,
+    "their_offer": "Dental Cleaning @ ₹199",
+    "opened_date": "2026-04-12",
+    "days_since_opened": 21,
+    "location": "Andheri West",
+    "at_risk_customers": 365,
+    "recent_customers_30d": 274
+  },
+  "urgency": 2,
+  "suppression_key": "competitor_opened:m_017_dr_rajan_dentist_mumbai:gen_59",
+  "expires_at": "2026-06-30T00:00:00Z"
+}

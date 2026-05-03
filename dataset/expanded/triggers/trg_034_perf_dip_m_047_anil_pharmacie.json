@@ -1,0 +1,21 @@
+{
+  "id": "trg_034_perf_dip_m_047_anil_pharmacie",
+  "scope": "merchant",
+  "kind": "perf_dip",
+  "source": "internal",
+  "merchant_id": "m_047_anil_pharmacie_chandigarh",
+  "customer_id": null,
+  "payload": {
+    "metric": "calls",
+    "delta_pct": -0.4,
+    "window": "7d",
+    "vs_baseline": 12,
+    "your_ctr_pct": 3.1,
+    "peer_ctr_pct": 3.8,
+    "views_30d": 2307,
+    "leads_missed_monthly": 16
+  },
+  "urgency": 3,
+  "suppression_key": "perf_dip:m_047_anil_pharmacie_chandigarh:gen_34",
+  "expires_at": "2026-06-30T00:00:00Z"
+}

@@ -1,0 +1,21 @@
+{
+  "id": "trg_056_competitor_opened_m_006_southindiancaf",
+  "scope": "merchant",
+  "kind": "competitor_opened",
+  "source": "external",
+  "merchant_id": "m_006_southindiancafe_restaurant_bangalore",
+  "customer_id": null,
+  "payload": {
+    "competitor_name": "The Spice Route",
+    "distance_km": 0.8,
+    "their_offer": "Lunch Thali @ ₹99",
+    "opened_date": "2026-04-26",
+    "days_since_opened": 7,
+    "location": "Indiranagar",
+    "at_risk_customers": 840,
+    "recent_customers_30d": 630
+  },
+  "urgency": 2,
+  "suppression_key": "competitor_opened:m_006_southindiancafe_restaurant_bangalore:gen_56",
+  "expires_at": "2026-06-30T00:00:00Z"
+}

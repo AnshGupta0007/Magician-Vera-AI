@@ -1,0 +1,20 @@
+{
+  "id": "trg_065_festival_upcoming_m_041_akash_gym_hyde",
+  "scope": "merchant",
+  "kind": "festival_upcoming",
+  "source": "external",
+  "merchant_id": "m_041_akash_gym_hyderabad",
+  "customer_id": null,
+  "payload": {
+    "festival": "World Environment Day",
+    "date": "2026-06-05",
+    "days_until": 33,
+    "your_customers": 1564,
+    "category_relevance": [
+      "gyms"
+    ]
+  },
+  "urgency": 1,
+  "suppression_key": "festival_upcoming:m_041_akash_gym_hyderabad:gen_65",
+  "expires_at": "2026-06-30T00:00:00Z"
+}

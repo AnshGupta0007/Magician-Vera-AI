@@ -1,0 +1,17 @@
+{
+  "id": "trg_053_review_theme_emerged_m_025_salim_salon_mu",
+  "scope": "merchant",
+  "kind": "review_theme_emerged",
+  "source": "internal",
+  "merchant_id": "m_025_salim_salon_mumbai",
+  "customer_id": null,
+  "payload": {
+    "theme": "wait_time",
+    "occurrences_30d": 5,
+    "trend": "stable",
+    "common_quote": "waiting time too long"
+  },
+  "urgency": 3,
+  "suppression_key": "review_theme_emerged:m_025_salim_salon_mumbai:gen_53",
+  "expires_at": "2026-06-30T00:00:00Z"
+}

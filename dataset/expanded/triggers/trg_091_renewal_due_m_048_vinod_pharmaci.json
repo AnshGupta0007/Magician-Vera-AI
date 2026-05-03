@@ -1,0 +1,17 @@
+{
+  "id": "trg_091_renewal_due_m_048_vinod_pharmaci",
+  "scope": "merchant",
+  "kind": "renewal_due",
+  "source": "internal",
+  "merchant_id": "m_048_vinod_pharmacie_mumbai",
+  "customer_id": null,
+  "payload": {
+    "days_remaining": 5,
+    "plan": "Trial",
+    "renewal_amount": 4999,
+    "renewal_date": "2026-05-08"
+  },
+  "urgency": 4,
+  "suppression_key": "renewal_due:m_048_vinod_pharmacie_mumbai:gen_91",
+  "expires_at": "2026-06-30T00:00:00Z"
+}

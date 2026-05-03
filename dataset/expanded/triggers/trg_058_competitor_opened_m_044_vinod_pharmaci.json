@@ -1,0 +1,21 @@
+{
+  "id": "trg_058_competitor_opened_m_044_vinod_pharmaci",
+  "scope": "merchant",
+  "kind": "competitor_opened",
+  "source": "external",
+  "merchant_id": "m_044_vinod_pharmacie_chennai",
+  "customer_id": null,
+  "payload": {
+    "competitor_name": "CareRx",
+    "distance_km": 1.5,
+    "their_offer": "10% off all generics",
+    "opened_date": "2026-04-17",
+    "days_since_opened": 16,
+    "location": "Porur",
+    "at_risk_customers": 295,
+    "recent_customers_30d": 221
+  },
+  "urgency": 2,
+  "suppression_key": "competitor_opened:m_044_vinod_pharmacie_chennai:gen_58",
+  "expires_at": "2026-06-30T00:00:00Z"
+}

@@ -1,0 +1,21 @@
+{
+  "id": "trg_031_perf_dip_m_023_sushma_salon_p",
+  "scope": "merchant",
+  "kind": "perf_dip",
+  "source": "internal",
+  "merchant_id": "m_023_sushma_salon_pune",
+  "customer_id": null,
+  "payload": {
+    "metric": "calls",
+    "delta_pct": -0.25,
+    "window": "7d",
+    "vs_baseline": 26,
+    "your_ctr_pct": 5.8,
+    "peer_ctr_pct": 4.0,
+    "views_30d": 2547,
+    "leads_missed_monthly": 3
+  },
+  "urgency": 3,
+  "suppression_key": "perf_dip:m_023_sushma_salon_pune:gen_31",
+  "expires_at": "2026-06-30T00:00:00Z"
+}

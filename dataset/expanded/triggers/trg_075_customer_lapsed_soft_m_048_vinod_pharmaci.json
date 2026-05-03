@@ -1,0 +1,27 @@
+{
+  "id": "trg_075_customer_lapsed_soft_m_048_vinod_pharmaci",
+  "scope": "customer",
+  "kind": "customer_lapsed_soft",
+  "source": "internal",
+  "merchant_id": "m_048_vinod_pharmacie_mumbai",
+  "customer_id": "c_189_tara_for_m_048_vinod_pharmacie_mumbai",
+  "payload": {
+    "days_since_last_visit": 32,
+    "service_due": "health checkup",
+    "customer_name": "Tara",
+    "available_slots": [
+      {
+        "iso": "2026-05-05T09:00:00+05:30",
+        "label": "Tue 5 May, 9am"
+      },
+      {
+        "iso": "2026-05-07T09:00:00+05:30",
+        "label": "Thu 7 May, 9am"
+      }
+    ],
+    "reactivation_window_days_remaining": 58
+  },
+  "urgency": 3,
+  "suppression_key": "customer_lapsed_soft:m_048_vinod_pharmacie_mumbai:gen_75",
+  "expires_at": "2026-06-30T00:00:00Z"
+}

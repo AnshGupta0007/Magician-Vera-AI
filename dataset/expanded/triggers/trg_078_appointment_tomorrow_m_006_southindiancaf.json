@@ -1,0 +1,19 @@
+{
+  "id": "trg_078_appointment_tomorrow_m_006_southindiancaf",
+  "scope": "customer",
+  "kind": "appointment_tomorrow",
+  "source": "internal",
+  "merchant_id": "m_006_southindiancafe_restaurant_bangalore",
+  "customer_id": "c_008_dipti_for_m006",
+  "payload": {
+    "appointment_time_iso": "2026-05-04T18:00:00+05:30",
+    "appointment_label": "tomorrow",
+    "service": "table booking",
+    "customer_name": "Dipti",
+    "slots_booked_tomorrow": 5,
+    "cancellation_window_hours": 12
+  },
+  "urgency": 2,
+  "suppression_key": "appointment_tomorrow:m_006_southindiancafe_restaurant_bangalore:gen_78",
+  "expires_at": "2026-06-30T00:00:00Z"
+}

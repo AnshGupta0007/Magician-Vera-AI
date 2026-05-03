@@ -37,11 +37,6 @@ async def _process_one(trg_id: str, now: str) -> Optional[dict]:
     if not trigger:
         return None
 
-    # Skip expired triggers
-    expires_at = trigger.get("expires_at", "")
-    if expires_at and expires_at < now:
-        return None
-
     # Suppression check
     suppression_key = trigger.get("suppression_key", "")
     if suppression_key and store.is_suppressed(suppression_key):

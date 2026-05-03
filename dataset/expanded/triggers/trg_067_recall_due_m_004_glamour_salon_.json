@@ -1,0 +1,28 @@
+{
+  "id": "trg_067_recall_due_m_004_glamour_salon_",
+  "scope": "customer",
+  "kind": "recall_due",
+  "source": "internal",
+  "merchant_id": "m_004_glamour_salon_pune",
+  "customer_id": "c_026_saanvi_for_m_004_glamour_salon_pune",
+  "payload": {
+    "service_due": "colour touch-up",
+    "last_service_date": "2025-11-03",
+    "due_date": "2026-05-10",
+    "days_since_last_visit": 181,
+    "available_slots": [
+      {
+        "iso": "2026-05-05T11:00:00+05:30",
+        "label": "Tue 5 May, 11am"
+      },
+      {
+        "iso": "2026-05-07T17:00:00+05:30",
+        "label": "Thu 7 May, 5pm"
+      }
+    ],
+    "customer_name": "Saanvi"
+  },
+  "urgency": 3,
+  "suppression_key": "recall_due:m_004_glamour_salon_pune:gen_67",
+  "expires_at": "2026-06-30T00:00:00Z"
+}

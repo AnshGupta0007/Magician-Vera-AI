@@ -1,0 +1,21 @@
+{
+  "id": "trg_097_curious_ask_due_m_041_akash_gym_hyde",
+  "scope": "merchant",
+  "kind": "curious_ask_due",
+  "source": "internal",
+  "merchant_id": "m_041_akash_gym_hyderabad",
+  "customer_id": null,
+  "payload": {
+    "ask_template": "what_service_in_demand_this_week",
+    "last_ask_at": null,
+    "your_ctr_pct": 1.9,
+    "peer_ctr_pct": 4.5,
+    "top_demand_signal": "yoga",
+    "trend_growth_pct": 28,
+    "views_30d": 3185,
+    "suggested_action": "menu update"
+  },
+  "urgency": 1,
+  "suppression_key": "curious_ask_due:m_041_akash_gym_hyderabad:gen_97",
+  "expires_at": "2026-06-30T00:00:00Z"
+}

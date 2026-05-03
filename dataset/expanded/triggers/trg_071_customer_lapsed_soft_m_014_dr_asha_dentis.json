@@ -1,0 +1,27 @@
+{
+  "id": "trg_071_customer_lapsed_soft_m_014_dr_asha_dentis",
+  "scope": "customer",
+  "kind": "customer_lapsed_soft",
+  "source": "internal",
+  "merchant_id": "m_014_dr_asha_dentist_chandigarh",
+  "customer_id": "c_055_reyansh_for_m_014_dr_asha_dentist_chandigarh",
+  "payload": {
+    "days_since_last_visit": 32,
+    "service_due": "6-month dental cleaning",
+    "customer_name": "Reyansh",
+    "available_slots": [
+      {
+        "iso": "2026-05-04T18:00:00+05:30",
+        "label": "Mon 4 May, 6pm"
+      },
+      {
+        "iso": "2026-05-06T10:00:00+05:30",
+        "label": "Wed 6 May, 10am"
+      }
+    ],
+    "reactivation_window_days_remaining": 58
+  },
+  "urgency": 3,
+  "suppression_key": "customer_lapsed_soft:m_014_dr_asha_dentist_chandigarh:gen_71",
+  "expires_at": "2026-06-30T00:00:00Z"
+}

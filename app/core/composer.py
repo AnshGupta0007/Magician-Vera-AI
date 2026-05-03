@@ -28,7 +28,10 @@ async def compose(
 
     msg = build_message(decision, trigger, merchant, category, customer)
 
-    if config.USE_LLM and msg.get("body"):
+    # Skip LLM for customer-facing triggers — LLM addresses merchant owner, template addresses customer
+    _customer_facing_kinds = {"appointment_tomorrow", "chronic_refill_due"}
+
+    if config.USE_LLM and msg.get("body") and trigger.get("kind", "") not in _customer_facing_kinds:
         try:
             # Enrich placeholder payloads with computed facts from the decision engine
             # so the LLM has real values to quote verbatim (judge checks payload JSON)
@@ -63,12 +66,29 @@ def _enrich_trigger(trigger: dict, decision: "Decision") -> dict:
     LLM will quote them verbatim in the message.
     """
     payload = trigger.get("payload", {})
-    if not payload.get("placeholder"):
-        return trigger  # real payload — don't touch it
-
     kd = decision.key_data
     kind = trigger.get("kind", "")
     enriched = {}
+
+    # Always enrich regulation_change with actionable from category digest — the trigger
+    # payload only has deadline_iso + top_item_id (internal ID), not the human-readable action
+    if kind == "regulation_change":
+        if payload.get("deadline_iso"):
+            enriched["compliance_deadline"] = payload["deadline_iso"][:10]
+        if kd.get("title") and not _is_code_str(kd.get("title", "")):
+            enriched["regulation"] = kd["title"]
+        if kd.get("source") and not _is_code_str(kd.get("source", "")):
+            enriched["source"] = kd["source"]
+        if kd.get("actionable") and not _is_code_str(kd.get("actionable", "")):
+            enriched["required_action"] = kd["actionable"]
+        if kd.get("days_until"):
+            enriched["days_until_deadline"] = int(kd["days_until"])
+        if kd.get("chronic_count"):
+            enriched["patients_affected"] = kd["chronic_count"]
+        return {**trigger, "payload": enriched}
+
+    if not payload.get("placeholder"):
+        return trigger  # real payload — don't touch it
 
     if kind in ("customer_lapsed_soft", "customer_lapsed_hard", "recall_due", "trial_followup"):
         if kd.get("days_since"):

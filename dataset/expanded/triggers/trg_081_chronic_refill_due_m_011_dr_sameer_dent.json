@@ -1,0 +1,22 @@
+{
+  "id": "trg_081_chronic_refill_due_m_011_dr_sameer_dent",
+  "scope": "customer",
+  "kind": "chronic_refill_due",
+  "source": "internal",
+  "merchant_id": "m_011_dr_sameer_dentist_bangalore",
+  "customer_id": "c_044_vivaan_for_m_011_dr_sameer_dentist_bangalore",
+  "payload": {
+    "last_refill": "2026-03-26",
+    "stock_runs_out_iso": "2026-05-08T00:00:00+05:30",
+    "stock_runs_out": "2026-05-08",
+    "customer_name": "Vivaan",
+    "molecule_list": [
+      "amoxicillin",
+      "ibuprofen"
+    ],
+    "delivery_address_saved": true
+  },
+  "urgency": 2,
+  "suppression_key": "chronic_refill_due:m_011_dr_sameer_dentist_bangalore:gen_81",
+  "expires_at": "2026-06-30T00:00:00Z"
+}

@@ -1,0 +1,21 @@
+{
+  "id": "trg_032_perf_dip_m_020_renu_salon_luc",
+  "scope": "merchant",
+  "kind": "perf_dip",
+  "source": "internal",
+  "merchant_id": "m_020_renu_salon_lucknow",
+  "customer_id": null,
+  "payload": {
+    "metric": "calls",
+    "delta_pct": -0.18,
+    "window": "7d",
+    "vs_baseline": 40,
+    "your_ctr_pct": 5.1,
+    "peer_ctr_pct": 4.0,
+    "views_30d": 2945,
+    "leads_missed_monthly": 3
+  },
+  "urgency": 3,
+  "suppression_key": "perf_dip:m_020_renu_salon_lucknow:gen_32",
+  "expires_at": "2026-06-30T00:00:00Z"
+}

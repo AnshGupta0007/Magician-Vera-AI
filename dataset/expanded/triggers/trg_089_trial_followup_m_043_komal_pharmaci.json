@@ -1,0 +1,24 @@
+{
+  "id": "trg_089_trial_followup_m_043_komal_pharmaci",
+  "scope": "customer",
+  "kind": "trial_followup",
+  "source": "internal",
+  "merchant_id": "m_043_komal_pharmacie_ahmedabad",
+  "customer_id": "c_171_arjun_for_m_043_komal_pharmacie_ahmedabad",
+  "payload": {
+    "trial_date": "2026-04-13",
+    "days_since_trial": 20,
+    "service_tried": "prescription refill",
+    "next_session_options": [
+      {
+        "iso": "2026-05-08T19:00:00+05:30",
+        "label": "Fri 8 May, 7pm"
+      }
+    ],
+    "customer_name": "Arjun",
+    "conversion_offer": "10% off all generics"
+  },
+  "urgency": 2,
+  "suppression_key": "trial_followup:m_043_komal_pharmacie_ahmedabad:gen_89",
+  "expires_at": "2026-06-30T00:00:00Z"
+}

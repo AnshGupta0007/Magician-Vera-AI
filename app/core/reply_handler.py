@@ -5,6 +5,7 @@ Tests the bot must pass:
   2. intent_transition — YES → action mode immediately (no re-qualifying)
   3. hostile — politely end
 """
+import re as _re
 from typing import Optional
 from app.core.state_store import store
 from app.core.models import ConversationState, ReplyRequest
@@ -166,6 +167,61 @@ def _build_question_response(message: str, conv: ConversationState,
     return f"Happy to answer — but first, say YES and I'll handle everything. Any specific concern?"
 
 
+# ── Customer-facing reply handler ─────────────────────────────────────────────
+
+def _handle_customer_reply(req: ReplyRequest, conv: Optional[ConversationState],
+                            merchant: dict, customer: Optional[dict],
+                            category: dict, lang: str) -> dict:
+    """Customer-facing reply handler — address the customer, not the merchant."""
+    message = req.message.strip()
+
+    # STOP always ends
+    if _re.search(r'^\s*stop\s*$', message, _re.IGNORECASE):
+        _end_conversation(conv, req.conversation_id, req.merchant_id or "")
+        return {"action": "end", "rationale": "Customer STOP opt-out"}
+
+    cust_name = ""
+    if customer:
+        cust_identity = customer.get("identity", {})
+        cust_name = (cust_identity.get("first_name") or
+                     cust_identity.get("name", "").split()[0] or "")
+
+    m_name = merchant_name(merchant) if merchant else ""
+    cat_slug = category.get("slug", "") if category else ""
+    kind = conv.trigger_kind if conv else ""
+
+    greeting = f"Hi {cust_name}! " if cust_name else ""
+
+    # Booking/appointment confirmation
+    booking_keywords = ["book", "yes", "confirm", "slot", "appointment", "wed", "thu", "fri",
+                        "mon", "tue", "sat", "sun", "pm", "am", "6pm", "7pm", "5pm", "tomorrow"]
+    lower = message.lower()
+    is_booking = any(kw in lower for kw in booking_keywords)
+
+    if is_booking or detect_intent(message) in ("yes",):
+        if cat_slug == "dentists":
+            body = (f"{greeting}Your appointment at {m_name} is confirmed! "
+                    f"We'll send a reminder closer to the time. "
+                    f"Any questions before your visit?")
+        elif cat_slug == "gyms":
+            body = (f"{greeting}Your session at {m_name} is confirmed — we're looking forward to seeing you! "
+                    f"Reply STOP to cancel.")
+        elif cat_slug == "salons":
+            body = (f"{greeting}Your slot at {m_name} is confirmed! "
+                    f"Come with clean, dry hair for best results. Reply STOP to cancel.")
+        else:
+            body = (f"{greeting}Your booking at {m_name} is confirmed! "
+                    f"We look forward to seeing you. Reply STOP to cancel.")
+        return {"action": "send", "body": body, "cta": "open_ended",
+                "rationale": "Customer booking confirmation — addressed to customer"}
+
+    # General customer message
+    body = (f"{greeting}{m_name} will get back to you shortly. "
+            f"Reply STOP to unsubscribe from reminders.")
+    return {"action": "send", "body": body, "cta": "open_ended",
+            "rationale": "Customer message — generic response addressed to customer"}
+
+
 # ── Main handler ───────────────────────────────────────────────────────────────
 
 def handle_reply(req: ReplyRequest) -> dict:
@@ -182,6 +238,11 @@ def handle_reply(req: ReplyRequest) -> dict:
 
     lang = primary_language(merchant) if merchant else "en"
 
+    # ── STOP opt-out — always end silently, no body ────────────────────────────
+    if _re.search(r'^\s*stop\s*$', message, _re.IGNORECASE):
+        _end_conversation(conv, conv_id, merchant_id)
+        return {"action": "end", "rationale": "STOP opt-out received — ending conversation"}
+
     # ── Auto-reply detection (highest priority, content-based) ─────────────────
     if detect_auto_reply(message):
         _end_conversation(conv, conv_id, merchant_id)
@@ -189,6 +250,13 @@ def handle_reply(req: ReplyRequest) -> dict:
             "action": "end",
             "rationale": "Auto-reply detected by content pattern — gracefully exiting to avoid burn turns",
         }
+
+    # ── Customer object lookup ─────────────────────────────────────────────────
+    customer_obj = store.get("customer", req.customer_id) if req.customer_id else None
+
+    # ── Customer-role branch: address the customer, not the merchant ───────────
+    if req.from_role == "customer":
+        return _handle_customer_reply(req, conv, merchant, customer_obj, category, lang)
 
     # ── Conversation state management ──────────────────────────────────────────
     if not conv:

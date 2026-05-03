@@ -1,0 +1,28 @@
+{
+  "id": "trg_069_recall_due_m_035_manisha_gym_de",
+  "scope": "customer",
+  "kind": "recall_due",
+  "source": "internal",
+  "merchant_id": "m_035_manisha_gym_delhi",
+  "customer_id": "c_139_aditya_for_m_035_manisha_gym_delhi",
+  "payload": {
+    "service_due": "personal training",
+    "last_service_date": "2025-11-03",
+    "due_date": "2026-05-10",
+    "days_since_last_visit": 181,
+    "available_slots": [
+      {
+        "iso": "2026-05-08T19:00:00+05:30",
+        "label": "Fri 8 May, 7pm"
+      },
+      {
+        "iso": "2026-05-09T18:00:00+05:30",
+        "label": "Sat 9 May, 6pm"
+      }
+    ],
+    "customer_name": "Aditya"
+  },
+  "urgency": 3,
+  "suppression_key": "recall_due:m_035_manisha_gym_delhi:gen_69",
+  "expires_at": "2026-06-30T00:00:00Z"
+}

@@ -1,0 +1,17 @@
+{
+  "id": "trg_095_renewal_due_m_039_karan_gym_jaip",
+  "scope": "merchant",
+  "kind": "renewal_due",
+  "source": "internal",
+  "merchant_id": "m_039_karan_gym_jaipur",
+  "customer_id": null,
+  "payload": {
+    "days_remaining": 85,
+    "plan": "Pro",
+    "renewal_amount": 4499,
+    "renewal_date": "2026-07-27"
+  },
+  "urgency": 4,
+  "suppression_key": "renewal_due:m_039_karan_gym_jaipur:gen_95",
+  "expires_at": "2026-06-30T00:00:00Z"
+}

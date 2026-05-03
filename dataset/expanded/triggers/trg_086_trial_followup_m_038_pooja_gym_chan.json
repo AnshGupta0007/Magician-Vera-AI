@@ -1,0 +1,24 @@
+{
+  "id": "trg_086_trial_followup_m_038_pooja_gym_chan",
+  "scope": "customer",
+  "kind": "trial_followup",
+  "source": "internal",
+  "merchant_id": "m_038_pooja_gym_chandigarh",
+  "customer_id": "c_149_myra_for_m_038_pooja_gym_chandigarh",
+  "payload": {
+    "trial_date": "2026-04-22",
+    "days_since_trial": 11,
+    "service_tried": "personal training",
+    "next_session_options": [
+      {
+        "iso": "2026-05-04T18:00:00+05:30",
+        "label": "Mon 4 May, 6pm"
+      }
+    ],
+    "customer_name": "Myra",
+    "conversion_offer": "First Month @ ₹499"
+  },
+  "urgency": 2,
+  "suppression_key": "trial_followup:m_038_pooja_gym_chandigarh:gen_86",
+  "expires_at": "2026-06-30T00:00:00Z"
+}

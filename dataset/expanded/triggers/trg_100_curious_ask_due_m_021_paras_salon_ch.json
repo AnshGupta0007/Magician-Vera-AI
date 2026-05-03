@@ -1,0 +1,21 @@
+{
+  "id": "trg_100_curious_ask_due_m_021_paras_salon_ch",
+  "scope": "merchant",
+  "kind": "curious_ask_due",
+  "source": "internal",
+  "merchant_id": "m_021_paras_salon_chandigarh",
+  "customer_id": null,
+  "payload": {
+    "ask_template": "what_service_in_demand_this_week",
+    "last_ask_at": null,
+    "your_ctr_pct": 2.6,
+    "peer_ctr_pct": 4.0,
+    "top_demand_signal": "keratin treatment",
+    "trend_growth_pct": 27,
+    "views_30d": 4171,
+    "suggested_action": "profile optimisation"
+  },
+  "urgency": 1,
+  "suppression_key": "curious_ask_due:m_021_paras_salon_chandigarh:gen_100",
+  "expires_at": "2026-06-30T00:00:00Z"
+}

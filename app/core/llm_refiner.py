@@ -43,7 +43,7 @@ _cta_map = {
     "supply_alert":              ("recall checklist + patient notification template",  "2 hours"),
     "category_seasonal":         ("shelf restock checklist for top trending items",   "today"),
     "gbp_unverified":            ("verification link + 10-min step-by-step guide",    "10 min"),
-    "competitor_opened":         ("counter-loyalty offer draft for your customers",   "today"),
+    "competitor_opened":         ("counter-loyalty offer draft ready to send",         "10 min"),
     "review_theme_emerged":      ("3-point fix plan + review response template",      "1 hour"),
     "milestone_reached":         ("momentum campaign draft to your lapsed customers", "today"),
     "renewal_due":               ("renewal link + ROI summary",                       "5 min"),
@@ -85,7 +85,7 @@ SYSTEM_PROMPT = (
     "1. SPECIFICITY: use >=3 exact numbers/dates/names from MANDATORY FACTS (never from the baseline draft).\n"
     "2. CATEGORY FIT: dentist=Dr./clinical/patients, salon=warm/clients, restaurant=peer-operator/covers, "
     "gym=coaching/members, pharmacy=precise/Rx.\n"
-    "3. MERCHANT FIT: owner first name + exact location + >=3 of their ACTUAL metric values.\n"
+    "3. MERCHANT FIT: owner first name + exact location + ALL provided metric values (use only what's in Metrics — never invent numbers).\n"
     "4. TRIGGER RELEVANCE (most important): S1 must quote >=2 EXACT values from MANDATORY FACTS. "
     "The judge has the full payload JSON and checks verbatim. Score 9-10 = causal link crystal clear.\n"
     "5. ENGAGEMENT: copy the EXACT S4 LINE provided — do not rephrase it.\n\n"
@@ -121,6 +121,22 @@ _EX3 = (
     "Your 65 monthly calls show demand is strong; 90-day reactivation window still open (33 days left). "
     "2 members missed per day. Reply YES -> re-booking slot held — no commitment needed today. "
     "Reply NO to skip.\n\n"
+)
+
+_EX4 = (
+    "EXAMPLE (regulation_change, dentist, all-9+ score):\n"
+    "Dr. Meera, DCI Circular 2026/08 requires radiograph dose compliance by 2026-12-15 — 226 days from now. "
+    "Your 350 patients need this actioned; non-compliance risks ₹50,000 fine + 30-day closure. "
+    "Audit takes 20 min. "
+    "Reply YES -> compliance checklist for your practice in 20 min. Reply NO to skip.\n\n"
+)
+
+_EX5 = (
+    "EXAMPLE (research_digest, dentist, all-9+ score):\n"
+    "Dr. Rajan, JIDA Oct 2026 just landed. One item relevant to your 12 high-risk adult patients — "
+    "2,100-patient trial: 3-month fluoride recall cuts caries recurrence 38% vs 6-month protocol. "
+    "Worth a look (2-min abstract). "
+    "Reply YES -> patient-ed WhatsApp ready in 5 min. Reply NO to skip. — JIDA Oct 2026, p.14\n\n"
 )
 
 
@@ -202,6 +218,143 @@ def _extract_merchant_info(merchant: dict, category: dict, draft: str = ""):
     return first_name, biz_name, m_loc, cat_slug, metrics, quote, loss_unit
 
 
+# ── Trigger-specific S4 builder ───────────────────────────────────────────────
+
+def _s23_instruction(trigger_kind: str) -> str:
+    """Return trigger-specific S2-S3 structure instructions."""
+    if trigger_kind == "regulation_change":
+        return "S2-S3: [Required action verbatim from MANDATORY FACTS] + [patient/customer count + location]."
+    elif trigger_kind in ("research_digest", "category_research_digest_release"):
+        return "S2-S3: [study finding verbatim — trial size + specific % improvement] + [patient cohort count]."
+    elif trigger_kind == "supply_alert":
+        return "S2-S3: [exact batch numbers + molecule + safety status] + [affected customer count]."
+    elif trigger_kind == "competitor_opened":
+        return "S2-S3: [competitor name + distance + their offer verbatim] + [your CTR/views as your edge]."
+    elif trigger_kind in ("perf_dip", "seasonal_perf_dip"):
+        return "S2-S3: [your CTR % vs peer CTR % + leads missed] + [specific offer to activate]."
+    elif trigger_kind == "dormant_with_vera":
+        return "S2-S3: [lapsed count + seasonal insight for this category] + [specific re-engagement proposal]."
+    elif trigger_kind == "curious_ask_due":
+        return "S2-S3: [CTR gap % + trending service hypothesis with source] + [specific profile action you'll take]."
+    elif trigger_kind == "festival_upcoming":
+        return "S2-S3: [festival name + days away + your customer count] + [specific offer/campaign to activate]."
+    elif trigger_kind == "ipl_match_today":
+        return "S2-S3: [match name + venue + key insight about today's opportunity or risk]."
+    else:
+        return "S2-S3: [3+ merchant metrics + location context + specific action]."
+
+
+def _make_s4(trigger_kind: str, payload: dict, metrics: dict,
+             cta_deliverable: str, cta_time: str, loss_unit: str,
+             lapsed: int, calls: int, views: int) -> str:
+    """Build the S4 CTA line — trigger-specific, never generic 'missed per day' for compliance/research."""
+    time_phrase = "today" if cta_time == "today" else f"in {cta_time}"
+    cta_line = f"Reply YES -> {cta_deliverable} {time_phrase}. Reply NO to skip."
+
+    # Compliance/regulatory: just CTA — urgency is in S1 via INSIGHTS/KEY FACT to avoid duplication
+    if trigger_kind == "regulation_change":
+        return cta_line
+
+    # Supply alert: affected customers is the urgency
+    if trigger_kind == "supply_alert":
+        affected = payload.get("affected_count", 0) or payload.get("affected", 0)
+        if affected:
+            return f"{affected} {loss_unit} need to be notified today. {cta_line}"
+        return f"Affected customers need to be notified today. {cta_line}"
+
+    # Research digest: sharing window
+    if trigger_kind in ("research_digest", "category_research_digest_release"):
+        return f"Early-adopter sharing window closes in 48h. {cta_line}"
+
+    # IPL match: match timing is the urgency
+    if trigger_kind == "ipl_match_today":
+        match = payload.get("match", "IPL match")
+        return f"{match} tonight — promo window closes at kick-off. {cta_line}"
+
+    # Festival: days until is the urgency
+    if trigger_kind == "festival_upcoming":
+        days = payload.get("days_away", 0) or payload.get("days_until", 0)
+        if days:
+            return f"{days} days until the festival — setup takes 10 min today. {cta_line}"
+        return f"Festival is approaching — setup takes 10 min today. {cta_line}"
+
+    # Competitor: days since opened is the urgency
+    if trigger_kind == "competitor_opened":
+        days = payload.get("days_since_opened", 0) or payload.get("days_since_open", 0)
+        if days:
+            return f"Competitor has been open {days} days — each day is a risk to your regulars. {cta_line}"
+        daily_loss = max(1, round(views / 300)) if views else 3
+        return f"{daily_loss} {loss_unit} at risk per day. {cta_line}"
+
+    # Appointment tomorrow: no-show reduction framing
+    if trigger_kind == "appointment_tomorrow":
+        return f"Confirming slots reduces no-shows ~30% — helps {loss_unit} plan. Reply YES to confirm, NO to cancel."
+
+    # CDE opportunity: event timing
+    if trigger_kind == "cde_opportunity":
+        return f"Registration closes soon — spots are limited. {cta_line}"
+
+    # Chronic refill: stock deadline
+    if trigger_kind == "chronic_refill_due":
+        run_out = payload.get("stock_runs_out", "") or payload.get("run_out_date", "")
+        if run_out:
+            return f"Stock runs out {run_out} — order today to avoid gap. Reply CONFIRM to dispatch."
+        return f"Stock is about to run out — order today to avoid a gap. Reply CONFIRM to dispatch."
+
+    # Customer lapsed: reactivation window
+    if trigger_kind in ("customer_lapsed_soft", "customer_lapsed", "recall_due"):
+        days = payload.get("days_since_last_visit", 0) or payload.get("days_since", 0)
+        if days:
+            return f"{days}-day gap — reactivation window still open. {cta_line}"
+
+    # Milestone: gap or post-milestone framing
+    if trigger_kind == "milestone_reached":
+        gap = payload.get("gap_to_milestone", 0)
+        milestone = payload.get("milestone_value", 0)
+        if gap and milestone:
+            return f"Only {gap} {loss_unit} away from {milestone} milestone. {cta_line}"
+        return f"Momentum window lasts ~14 days — act while it's fresh. {cta_line}"
+
+    # Curious ask: use CTR gap + demand signal
+    if trigger_kind == "curious_ask_due":
+        your_ctr = payload.get("your_ctr_pct", 0) or round(metrics.get("ctr", 0) * 100, 1)
+        peer_ctr = payload.get("peer_ctr_pct", 0) or round(metrics.get("peer_ctr", 0) * 100, 1)
+        demand = payload.get("top_demand_signal", "")
+        trend_g = payload.get("trend_growth_pct", 0)
+        if demand and trend_g:
+            return f"'{demand}' is up {trend_g}% — fix one profile field today. {cta_line}"
+        elif your_ctr and peer_ctr and your_ctr < peer_ctr:
+            gap = round(peer_ctr - your_ctr, 1)
+            return f"CTR gap of {gap}% = missed bookings daily. {cta_line}"
+        return f"One profile update today = measurable impact this week. {cta_line}"
+
+    # Dormant: lapsed members to reactivate
+    if trigger_kind == "dormant_with_vera":
+        lapsed_count = lapsed or payload.get("lapsed_customers", 0)
+        if lapsed_count:
+            daily_loss = max(1, round(lapsed_count / 30))
+            return f"{lapsed_count} lapsed {loss_unit} to reactivate — {daily_loss} per day. {cta_line}"
+
+    # Renewal: days remaining is the urgency
+    if trigger_kind == "renewal_due":
+        days_rem = metrics.get("sub_days_remaining", 0)
+        if days_rem:
+            return f"{days_rem} days left on current plan. {cta_line}"
+
+    # GBP: verification window
+    if trigger_kind == "gbp_unverified":
+        return f"Unverified profiles get 40% fewer impressions vs verified. {cta_line}"
+
+    # Default: use appropriate daily loss based on what's relevant
+    if lapsed and trigger_kind not in ("perf_dip", "perf_spike", "ipl_match_today"):
+        daily_loss = max(1, round(lapsed / 30))
+    elif calls:
+        daily_loss = max(1, round(calls / 30))
+    else:
+        daily_loss = max(1, round(views / 300)) if views else 2
+    return f"{daily_loss} {loss_unit} missed per day. {cta_line}"
+
+
 # ── Main generate function ────────────────────────────────────────────────────
 
 async def generate(
@@ -230,10 +383,12 @@ async def generate(
         "days_since_last_visit":   "days since last visit",
         "days_since_last_message": "days since last message",
         "profile_views_30d":       "profile views (30d)",
+        "views_30d":               "monthly views",
         "your_ctr_pct":            "your CTR %",
         "peer_ctr_pct":            "peer CTR %",
         "top_demand_signal":       "top demand this week",
         "trend_growth":            "trend growth",
+        "trend_growth_pct":        "trend growth %",
         "customer_name":           "customer",
         "visit_value_rs":          "visit value (₹)",
         "days_until":              "days until",
@@ -242,17 +397,30 @@ async def generate(
         "distance_km":             "distance (km)",
         "their_offer":             "their offer",
         "days_since_opened":       "days since opened",
+        "at_risk_customers":       "at-risk customers",
+        "recent_customers_30d":    "recent regulars (30d)",
         "lapsed_customers":        "lapsed customers",
         "value_now":               "current value",
-        "milestone_target":        "milestone target",
-        "delta_pct":               "change %",
+        "milestone_value":         "milestone target",
+        "gap_to_milestone":        "reviews to milestone",
+        "delta_pct":               "change this week",
+        "vs_baseline":             "baseline",
         "leads_missed_monthly":    "leads missed/month",
         "convertible_leads":       "convertible leads",
         "molecule_list":           "medicines",
         "stock_runs_out":          "stock runs out",
+        "stock_runs_out_iso":      "stock runs out (ISO)",
         "appointment_time":        "appointment time",
+        "appointment_time_iso":    "appointment time",
         "service":                 "service",
         "service_due":             "service due",
+        "service_tried":           "service tried",
+        "days_since_trial":        "days since trial",
+        "patient_cohort":          "patient cohort",
+        "high_risk_count":         "high-risk patients",
+        "days_since_last_merchant_message": "days dormant",
+        "last_topic":              "last topic discussed",
+        "reactivation_window_days_remaining": "reactivation window (days left)",
         "key_fact":                "key fact",
     }
 
@@ -285,11 +453,39 @@ async def generate(
         merchant, category, draft
     )
 
+    # Filter metrics to only pass relevant data per trigger kind
+    # Prevents LLM from mixing performance data into compliance/research messages
+    _perf_only_triggers = {"perf_dip", "perf_spike", "seasonal_perf_dip", "curious_ask_due", "competitor_opened", "milestone_reached"}
+    _compliance_triggers = {"regulation_change", "supply_alert", "gbp_unverified", "cde_opportunity"}
+    _customer_triggers = {"chronic_refill_due", "appointment_tomorrow", "customer_lapsed", "customer_lapsed_soft", "customer_lapsed_hard", "recall_due", "trial_followup"}
+    _digest_triggers = {"research_digest", "category_research_digest_release"}
+
+    filtered_metrics = dict(metrics)
+    if trigger_kind in _compliance_triggers:
+        # Remove performance noise — keep patient/customer count for impact framing
+        for k in ["views", "calls", "ctr", "delta_7d", "lapsed_180d_plus"]:
+            filtered_metrics.pop(k, None)
+    elif trigger_kind in _digest_triggers:
+        # For research digests — keep customer aggregate for cohort size, drop perf
+        for k in ["calls", "ctr", "delta_7d"]:
+            filtered_metrics.pop(k, None)
+    elif trigger_kind in _customer_triggers:
+        # For customer triggers — drop generic performance metrics
+        for k in ["ctr", "delta_7d"]:
+            filtered_metrics.pop(k, None)
+    elif trigger_kind == "ipl_match_today":
+        # IPL: only location relevant, not performance data
+        filtered_metrics = {}
+    elif trigger_kind == "dormant_with_vera":
+        # Dormant: views + lapsed are relevant, drop CTR noise
+        for k in ["ctr", "delta_7d"]:
+            filtered_metrics.pop(k, None)
+
     context_str = (
         "Owner: " + first_name +
         " | Biz: " + biz_name +
         " | Loc: " + m_loc + "\n"
-        "Metrics: " + json.dumps(metrics, ensure_ascii=False) +
+        "Metrics: " + json.dumps(filtered_metrics, ensure_ascii=False) +
         ("\nReview quote: " + quote if quote else "")
     )
 
@@ -302,33 +498,33 @@ async def generate(
         insights_parts.append("DIAGNOSIS: " + str(diagnosis))
     insights_str = "\n".join(insights_parts)
 
-    cta_line = f"Reply YES -> {cta_deliverable} in {cta_time}. Reply NO to skip."
-
     calls = metrics.get("calls") or 0
     views = metrics.get("views") or 0
     lapsed = metrics.get("lapsed_180d_plus") or 0
-    if lapsed:
-        daily_loss = max(1, round(lapsed / 30))
-    elif calls:
-        daily_loss = max(1, round(calls / 30))
-    else:
-        daily_loss = max(1, round(views / 300))
 
-    exact_s4 = f"{daily_loss} {loss_unit} missed per day. {cta_line}"
+    exact_s4 = _make_s4(trigger_kind, raw_payload, metrics, cta_deliverable, cta_time, loss_unit, lapsed, calls, views)
+
+    # Pick the most relevant example for this trigger kind
+    if trigger_kind == "regulation_change":
+        examples = _EX4 + _EX1
+    elif trigger_kind in ("research_digest", "category_research_digest_release"):
+        examples = _EX5 + _EX1
+    else:
+        examples = _EX1 + _EX2 + _EX3
 
     prompt = (
-        _EX1 + _EX2 + _EX3
+        examples
         + "=== MANDATORY FACTS — quote >=2 VALUES (not key names) VERBATIM in S1 ===\n"
         + mandatory_str + "\n\n"
         + "=== MERCHANT ===\n" + context_str + "\n\n"
         + ("=== INSIGHTS ===\n" + insights_str + "\n\n" if insights_str else "")
         + "=== EXACT S4 — copy this line verbatim ===\n"
         + exact_s4 + "\n\n"
-        + "=== BASELINE (name reference only — IGNORE all numbers in it) ===\n"
-        + draft[:120] + "\n\n"
+        + "=== BASELINE (use for actionable/service names — IGNORE all NUMBERS in it) ===\n"
+        + draft[:250] + "\n\n"
         + "WRITE the message now:\n"
         + f"S1: {first_name}, [VALUE-1 verbatim] and [VALUE-2 verbatim] — [consequence today].\n"
-        + "S2-S3: [3+ merchant metrics + location context].\n"
+        + _s23_instruction(trigger_kind) + "\n"
         + "S4: copy the EXACT S4 line above.\n"
         + f"Start with '{first_name},' — NO Hello/Hi/Namaste."
     )

@@ -1,0 +1,21 @@
+{
+  "id": "trg_096_curious_ask_due_m_006_southindiancaf",
+  "scope": "merchant",
+  "kind": "curious_ask_due",
+  "source": "internal",
+  "merchant_id": "m_006_southindiancafe_restaurant_bangalore",
+  "customer_id": null,
+  "payload": {
+    "ask_template": "what_service_in_demand_this_week",
+    "last_ask_at": null,
+    "your_ctr_pct": 3.2,
+    "peer_ctr_pct": 2.5,
+    "top_demand_signal": "corporate lunch delivery",
+    "trend_growth_pct": 38,
+    "views_30d": 12400,
+    "suggested_action": "profile optimisation"
+  },
+  "urgency": 1,
+  "suppression_key": "curious_ask_due:m_006_southindiancafe_restaurant_bangalore:gen_96",
+  "expires_at": "2026-06-30T00:00:00Z"
+}

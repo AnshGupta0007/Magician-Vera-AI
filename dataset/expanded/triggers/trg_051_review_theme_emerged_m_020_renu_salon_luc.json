@@ -1,0 +1,17 @@
+{
+  "id": "trg_051_review_theme_emerged_m_020_renu_salon_luc",
+  "scope": "merchant",
+  "kind": "review_theme_emerged",
+  "source": "internal",
+  "merchant_id": "m_020_renu_salon_lucknow",
+  "customer_id": null,
+  "payload": {
+    "theme": "wait_time",
+    "occurrences_30d": 5,
+    "trend": "rising",
+    "common_quote": "waiting time too long"
+  },
+  "urgency": 3,
+  "suppression_key": "review_theme_emerged:m_020_renu_salon_lucknow:gen_51",
+  "expires_at": "2026-06-30T00:00:00Z"
+}

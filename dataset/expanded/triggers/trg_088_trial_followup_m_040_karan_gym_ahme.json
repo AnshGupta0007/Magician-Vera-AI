@@ -1,0 +1,24 @@
+{
+  "id": "trg_088_trial_followup_m_040_karan_gym_ahme",
+  "scope": "customer",
+  "kind": "trial_followup",
+  "source": "internal",
+  "merchant_id": "m_040_karan_gym_ahmedabad",
+  "customer_id": "c_160_kavya_for_m_040_karan_gym_ahmedabad",
+  "payload": {
+    "trial_date": "2026-04-16",
+    "days_since_trial": 17,
+    "service_tried": "personal training",
+    "next_session_options": [
+      {
+        "iso": "2026-05-09T10:00:00+05:30",
+        "label": "Sat 9 May, 10am"
+      }
+    ],
+    "customer_name": "Kavya",
+    "conversion_offer": "First Month @ ₹499"
+  },
+  "urgency": 2,
+  "suppression_key": "trial_followup:m_040_karan_gym_ahmedabad:gen_88",
+  "expires_at": "2026-06-30T00:00:00Z"
+}

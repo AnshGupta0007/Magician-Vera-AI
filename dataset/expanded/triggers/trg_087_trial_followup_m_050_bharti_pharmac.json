@@ -1,0 +1,24 @@
+{
+  "id": "trg_087_trial_followup_m_050_bharti_pharmac",
+  "scope": "customer",
+  "kind": "trial_followup",
+  "source": "internal",
+  "merchant_id": "m_050_bharti_pharmacie_chennai",
+  "customer_id": "c_197_anika_for_m_050_bharti_pharmacie_chennai",
+  "payload": {
+    "trial_date": "2026-04-19",
+    "days_since_trial": 14,
+    "service_tried": "prescription refill",
+    "next_session_options": [
+      {
+        "iso": "2026-05-05T11:00:00+05:30",
+        "label": "Tue 5 May, 11am"
+      }
+    ],
+    "customer_name": "Anika",
+    "conversion_offer": "10% off all generics"
+  },
+  "urgency": 2,
+  "suppression_key": "trial_followup:m_050_bharti_pharmacie_chennai:gen_87",
+  "expires_at": "2026-06-30T00:00:00Z"
+}

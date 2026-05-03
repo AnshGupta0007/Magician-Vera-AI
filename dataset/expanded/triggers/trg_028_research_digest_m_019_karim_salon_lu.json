@@ -1,0 +1,18 @@
+{
+  "id": "trg_028_research_digest_m_019_karim_salon_lu",
+  "scope": "merchant",
+  "kind": "research_digest",
+  "source": "external",
+  "merchant_id": "m_019_karim_salon_lucknow",
+  "customer_id": null,
+  "payload": {
+    "category": "salons",
+    "top_item_id": "d_2026W17_olaplex_no9",
+    "source": "Hair Brand News India Apr 2026",
+    "patient_cohort": 1509,
+    "high_risk_count": 91
+  },
+  "urgency": 1,
+  "suppression_key": "research_digest:m_019_karim_salon_lucknow:gen_28",
+  "expires_at": "2026-06-30T00:00:00Z"
+}

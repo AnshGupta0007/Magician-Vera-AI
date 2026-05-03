@@ -1,0 +1,21 @@
+{
+  "id": "trg_098_curious_ask_due_m_039_karan_gym_jaip",
+  "scope": "merchant",
+  "kind": "curious_ask_due",
+  "source": "internal",
+  "merchant_id": "m_039_karan_gym_jaipur",
+  "customer_id": null,
+  "payload": {
+    "ask_template": "what_service_in_demand_this_week",
+    "last_ask_at": null,
+    "your_ctr_pct": 2.7,
+    "peer_ctr_pct": 4.5,
+    "top_demand_signal": "personal training",
+    "trend_growth_pct": 24,
+    "views_30d": 2055,
+    "suggested_action": "photo refresh"
+  },
+  "urgency": 1,
+  "suppression_key": "curious_ask_due:m_039_karan_gym_jaipur:gen_98",
+  "expires_at": "2026-06-30T00:00:00Z"
+}
