@@ -481,11 +481,16 @@ async def generate(
         for k in ["ctr", "delta_7d"]:
             filtered_metrics.pop(k, None)
 
+    # Format CTR as percentage so LLM outputs "3.2%" not "0.032"
+    display_metrics = dict(filtered_metrics)
+    if "ctr" in display_metrics and isinstance(display_metrics["ctr"], float):
+        display_metrics["ctr"] = f"{round(display_metrics['ctr'] * 100, 1)}%"
+
     context_str = (
         "Owner: " + first_name +
         " | Biz: " + biz_name +
         " | Loc: " + m_loc + "\n"
-        "Metrics: " + json.dumps(filtered_metrics, ensure_ascii=False) +
+        "Metrics: " + json.dumps(display_metrics, ensure_ascii=False) +
         ("\nReview quote: " + quote if quote else "")
     )
 
