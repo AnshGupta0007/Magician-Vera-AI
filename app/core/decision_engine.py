@@ -545,7 +545,8 @@ def _handle_festival(trigger, merchant, category, customer):
             f"{(' — ' + demand_lift + ' demand lift') if demand_lift else ''}"
             f" — {total_customers} customers to reach before competitors"
         )
-        diagnosis = f"competitors in {loc} are already running {festival} promos — late start = lower search visibility during peak"
+        diagnosis = (f"{festival} search demand concentrates in the final week — "
+                     f"campaigns already live when the rush starts capture the peak searches in {loc}")
         predicted_outcome = (
             f"campaign live before {festival} captures {demand_lift} demand surge" if demand_lift
             else f"festival campaign reaches your {total_customers} customers before competitors"
@@ -751,10 +752,11 @@ def _handle_milestone(trigger, merchant, category, customer):
     if is_imminent:
         anchor    = f"Only {gap} more {metric} to {milestone_target} milestone — at {value_now} now ({rating}★)"
         diagnosis = "approaching a milestone is peak motivational momentum — best time for a concentrated push"
-        predicted_outcome = f"reach {milestone_target} = {percentile} in locality, boosting profile ranking"
+        predicted_outcome = (f"reach {milestone_target} {metric} vs the locality peer average of {peer_avg} — "
+                             f"visible social proof for every searcher comparing options")
         urgency_reason    = "momentum is highest right now — a targeted push this week can close the gap"
     else:
-        anchor    = f"Crossed {milestone_target} {metric} — {rating}★ avg, {percentile} in locality"
+        anchor    = f"Crossed {milestone_target} {metric} — {rating}★ avg vs locality peer average {peer_avg}"
         diagnosis = "post-milestone is peak brand momentum — recall response rates are highest in the first 14 days"
         predicted_outcome = f"leverage momentum to reactivate {lapsed} lapsed customers before momentum fades"
         urgency_reason    = "milestone momentum window lasts ~14 days — act while it's fresh"

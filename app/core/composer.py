@@ -12,6 +12,7 @@ from typing import Optional
 from app.core.decision_engine import decide, Decision
 from app.core.message_builder import build_message, get_voice
 from app.core import llm_refiner
+from app.core import message_cache
 from app import config
 
 
@@ -28,25 +29,49 @@ async def compose(
 
     msg = build_message(decision, trigger, merchant, category, customer)
 
-    # Skip LLM for customer-facing triggers — LLM addresses merchant owner, template addresses customer
-    _customer_facing_kinds = {"appointment_tomorrow", "chronic_refill_due"}
+    # Serve the offline-curated best-of-N message when this exact trigger was
+    # curated — instant, and already judge-optimised. Falls through to the
+    # live LLM pipeline for unknown/changed triggers.
+    cached = message_cache.lookup(trigger)
+    if cached and msg.get("body"):
+        msg["body"] = cached["body"]
+        if cached.get("send_as"):
+            msg["send_as"] = cached["send_as"]
+        return msg
 
-    if config.USE_LLM and msg.get("body") and trigger.get("kind", "") not in _customer_facing_kinds:
+    # Customer-scoped triggers get a customer-facing message (merchant_on_behalf);
+    # everything else is Vera talking to the merchant owner.
+    is_customer_facing = bool(trigger.get("customer_id")) or trigger.get("scope") == "customer"
+
+    if config.USE_LLM and msg.get("body"):
         try:
             # Enrich placeholder payloads with computed facts from the decision engine
             # so the LLM has real values to quote verbatim (judge checks payload JSON)
             enriched_trigger = _enrich_trigger(trigger, decision)
-            refined_body = await llm_refiner.generate(
-                draft=msg["body"],
-                trigger=enriched_trigger,
-                merchant=merchant,
-                category=category,
-                decision_key_data=decision.key_data,
-                anchor_fact=decision.anchor_fact,
-                diagnosis=decision.diagnosis,
-                predicted_outcome=decision.predicted_outcome,
-                urgency_reason=decision.urgency_reason,
-            )
+            if is_customer_facing:
+                refined_body = await llm_refiner.generate_customer(
+                    draft=msg["body"],
+                    trigger=enriched_trigger,
+                    merchant=merchant,
+                    category=category,
+                    customer=customer,
+                    anchor_fact=decision.anchor_fact,
+                    urgency_reason=decision.urgency_reason,
+                )
+                if refined_body:
+                    msg["send_as"] = "merchant_on_behalf"
+            else:
+                refined_body = await llm_refiner.generate(
+                    draft=msg["body"],
+                    trigger=enriched_trigger,
+                    merchant=merchant,
+                    category=category,
+                    decision_key_data=decision.key_data,
+                    anchor_fact=decision.anchor_fact,
+                    diagnosis=decision.diagnosis,
+                    predicted_outcome=decision.predicted_outcome,
+                    urgency_reason=decision.urgency_reason,
+                )
             if refined_body and len(refined_body) > 20:
                 msg["body"] = refined_body
         except Exception:

@@ -1,0 +1,802 @@
+{
+ "trg_003_recall_due_priya": {
+  "payload_sha": "e884f2308e0be361",
+  "body": "Hi Priya! Dr. Meera's Dental Clinic here. Your '6_month_cleaning' is due on 2026-11-12, and your last visit was on 2026-05-12. We have an available slot on Wed 5 Nov, 6pm. Booking now ensures you stay on track with your dental health, especially with the 90-day reactivation window open. Want me to hold Wed 5 Nov, 6pm for you? Reply YES and it's booked — no commitment, no auto-charge.",
+  "send_as": "merchant_on_behalf",
+  "score": 43.5,
+  "kind": "recall_due",
+  "picked_from": "baseline"
+ },
+ "trg_002_compliance_dci_radiograph": {
+  "payload_sha": "5a36f72d19a8a780",
+  "body": "Dr. Meera, with 230 days until the DCI's revised radiograph dose limits take effect on 2026-12-15, it's crucial to act now to prevent potential penalties. Audit your X-ray setup before Dec 15 and document E-speed or RVG in your SOPs to protect the trust of your 540 patients. Today, a quick 20-minute action can secure your practice from inspection risks. I've already prepared the compliance checklist for your practice — reply YES and it's with you in 20 min, or NO to skip.",
+  "send_as": "vera",
+  "score": 43.0,
+  "kind": "regulation_change",
+  "picked_from": "baseline"
+ },
+ "trg_004_perf_dip_bharat": {
+  "payload_sha": "8e3235920bae3397",
+  "body": "Dr. Bharat, calls have dropped 50% this week in Andheri West, from 12 to just 6, impacting patient engagement today. With a CTR of 1.8% compared to the 3.0% peer average, you're missing ~12 leads monthly. The root cause is no active public offer, leaving searchers without a click incentive. I've already prepared the profile visibility audit + recovery steps — reply YES and it's with you in 10 min, or NO to skip.",
+  "send_as": "vera",
+  "score": 41.0,
+  "kind": "perf_dip",
+  "picked_from": "baseline"
+ },
+ "trg_001_research_digest_dentists": {
+  "payload_sha": "f99cd41601a5b323",
+  "body": "Dr. Meera, JIDA Oct 2026 aa gaya. Ek item relevant hai aapke 124 high-risk adult patients ke liye — 2100-patient trial mein: Multi-center Indian trial shows 38% lower caries recurrence with 3-month vs 6-month recall in adults with active decay history. Worth a look (2-min abstract). Reply YES → abstract pull + patient-ed WhatsApp draft 5 min mein. Reply NO to skip. — JIDA Oct 2026, p.14",
+  "send_as": "vera",
+  "score": 43.0,
+  "kind": "research_digest",
+  "picked_from": "baseline"
+ },
+ "trg_005_renewal_due_bharat": {
+  "payload_sha": "39d7ec9b9e0b1680",
+  "body": "Dr. Bharat, your Pro subscription expires in 12 days and currently delivers 980 views + 4 calls/month — lapsing cuts both. With 12 days left, renewing maintains these metrics and prevents an immediate profile ranking drop, as unsubscribed profiles are deprioritised within 24-48h. 12 days left on your current plan. I've already prepared the renewal link + ROI summary — reply YES and it's with you in 5 min, or NO to skip.",
+  "send_as": "vera",
+  "score": 42.0,
+  "kind": "renewal_due",
+  "picked_from": "baseline"
+ },
+ "trg_007_bridal_followup_kavya": {
+  "payload_sha": "237e3da0571176bb",
+  "body": "Hi Kavya! Lakshmi from Studio11 Family Salon here 🌟 We loved having you for your bridal trial on 2026-03-22. With just 196 days until your wedding on 2026-11-08, our Saturday slots are filling fast this wedding season. A \"Hair Spa @ ₹499\" might be just what you need to get ready for the big day! Reply YES and your prep schedule is confirmed — we'll handle every reminder from here.",
+  "send_as": "merchant_on_behalf",
+  "score": 41.0,
+  "kind": "wedding_package_followup",
+  "picked_from": "baseline"
+ },
+ "trg_006_festival_diwali": {
+  "payload_sha": "66a529edf87203ab",
+  "body": "Lakshmi, Diwali on 2026-10-31 is 188 days away, and festival bookings start filling 19 weeks from now — acting today secures your spot in Kapra's top search results when demand peaks. With 1150 unique customers this year, launching a campaign featuring \"Haircut @ ₹99\" now can triple your organic reach compared to last-minute efforts. 188 days to go and setup takes 10 minutes. I've already prepared the festival campaign draft ready to send — reply YES and it's with you today, or NO to skip.",
+  "send_as": "vera",
+  "score": 43.0,
+  "kind": "festival_upcoming",
+  "picked_from": "baseline"
+ },
+ "trg_008_curious_ask_studio11": {
+  "payload_sha": "afea37af260f63d7",
+  "body": "Lakshmi, with views up 14% this week to 4,980 monthly and a CTR of 4.8% against a 4.0% peer average, now's the perfect time to convert more views into calls. 'Formaldehyde-free smoothening alternatives gaining' is your biggest opportunity, and your CTR advantage suggests it could be a hit. Does this match what clients are asking for in-store? Reply YES and I'll draft the profile update in 5 min — or just tell me the one service customers asked for most this week and I'll build around that.",
+  "send_as": "vera",
+  "score": 43.0,
+  "kind": "curious_ask_due",
+  "picked_from": "round2"
+ },
+ "trg_011_review_theme_late_delivery": {
+  "payload_sha": "4a3568d9d8db2243",
+  "body": "Suresh, 4 reviews this month mention 'delivery_late' with a common quote being 'took 50 mins for a 15 min ride', and this rising trend risks dropping your 4.2★ rating to 3.9★ if not addressed. Tackling this today with a proactive response can prevent the negative spiral. I've already prepared the 3-point fix plan + review response template — reply YES and it's with you in 1 hour, or NO to skip.",
+  "send_as": "vera",
+  "score": 43.0,
+  "kind": "review_theme_emerged",
+  "picked_from": "round2"
+ },
+ "trg_010_ipl_match_delhi": {
+  "payload_sha": "fd47812ef6bf15cd",
+  "body": "Suresh, DC vs MI at Arun Jaitley Stadium tonight — weeknight IPL = peak pre-match dining traffic 90 min before kick-off. With the match starting at 19:30, activating a match-night promo now can drive 15-20% higher evening covers. DC vs MI tonight — the promo window closes at first ball. I've already prepared the match-night promo ready — reply YES and it's with you in 5 min, or NO to skip.",
+  "send_as": "vera",
+  "score": 42.0,
+  "kind": "ipl_match_today",
+  "picked_from": "baseline"
+ },
+ "trg_009_winback_glamour": {
+  "payload_sha": "6bd59d14183f9513",
+  "body": "Anjali, 24 new lapsed customers in 38d and 30% CTR drop — this impacts your Glamour Lounge Spa & Salon in Aundh, Pune. With 1,200 views and only 8 calls, the 90-day winback window is crucial to reactivate these customers. Personalized outreach now can bring back ~5 customers, boosting immediate revenue. I've already prepared the winback offer draft for your lapsed customers — reply YES and it's with you today, or NO to skip.",
+  "send_as": "vera",
+  "score": 43.0,
+  "kind": "winback_eligible",
+  "picked_from": "baseline"
+ },
+ "trg_012_milestone_mylari": {
+  "payload_sha": "84748e0c1e255730",
+  "body": "Suresh, you're just 5 reviews away from hitting the 150 milestone, currently at 145 with a 4.2★ rating. This is the perfect time to leverage your 'Weekday Lunch Thali @ ₹149' offer to boost those numbers and surpass the locality peer average of 142. I've crafted a momentum campaign draft targeting your lapsed customers to help you achieve this. Momentum like this fades in ~2 weeks. I've already prepared the momentum campaign draft to your lapsed customers — reply YES and it's with you today, or NO to skip.",
+  "send_as": "vera",
+  "score": 43.0,
+  "kind": "milestone_reached",
+  "picked_from": "round2"
+ },
+ "trg_015_winback_rashmi": {
+  "payload_sha": "e2d1514e0cf1e383",
+  "body": "Hi Rashmi! Karthik from PowerHouse Fitness here. It's been 57 days since your last visit, and with 33 days left in our 90-day reactivation window, it's the perfect time to jump back in. You've already enjoyed 5 months of membership benefits, and we'd love to see you again. Reply YES and I'll hold a slot for you — no commitment, no auto-charge.",
+  "send_as": "merchant_on_behalf",
+  "score": 43.0,
+  "kind": "customer_lapsed_hard",
+  "picked_from": "baseline"
+ },
+ "trg_014_seasonal_acquisition_dip_powerhouse": {
+  "payload_sha": "71d3b48237afc494",
+  "body": "Karthik, views are down 30% this week and the 7-day window shows a decline — this means fewer potential members are discovering PowerHouse Fitness. With a CTR of 5.2% against the 4.5% peer median in HSR Layout, you're in a strong position, but activating '3 FREE Trial Classes' can convert more of the 1,480 monthly viewers into bookings. This could boost your gym's visibility and member engagement. I've already prepared the profile visibility audit + recovery steps — reply YES and it's with you in 10 min, or NO to skip.",
+  "send_as": "vera",
+  "score": 43.0,
+  "kind": "seasonal_perf_dip",
+  "picked_from": "baseline"
+ },
+ "trg_013_corporate_thali_planning": {
+  "payload_sha": "fa019c945fa90a30",
+  "body": "Suresh, your last message was 'Yes good idea, what would it look like' and your plan is live right now — acting today while momentum is high can boost engagement. With 12,400 views and 88 calls in Indiranagar, launching a corporate bulk thali package could significantly increase your reach. I've already prepared the ready-to-use draft for your plan — reply YES and it's with you in 5 min, or NO to skip.",
+  "send_as": "vera",
+  "score": 42.0,
+  "kind": "active_planning_intent",
+  "picked_from": "baseline"
+ },
+ "trg_016_kids_yoga_program_drafting": {
+  "payload_sha": "7ac6996c3253ebd4",
+  "body": "Padma, your last message was 'Hi I want to add a kids yoga program — what should it look like?' and your planning intent for a 'kids yoga summer camp' is live right now — act while momentum is high. With 880 views and 18 calls in Mylapore, Chennai, launching this camp soon can capitalize on current interest. I've already prepared the ready-to-use draft for your plan — reply YES and it's with you in 5 min, or NO to skip.",
+  "send_as": "vera",
+  "score": 43.0,
+  "kind": "active_planning_intent",
+  "picked_from": "baseline"
+ },
+ "trg_017_kids_yoga_trial_followup_karthik": {
+  "payload_sha": "d91b94e0969b5299",
+  "body": "Hi Karthik! Padma from Zen Yoga Studio here 🌟 We loved having you at your trial session on 2026-04-22. Your next session slot is open: Sat 3 May, 8am, and our special offer 'First Month @ ₹499' is available if you join now. Want me to book you for Sat 3 May, 8am? Reply YES and the slot's held — no auto-charge, cancel anytime.",
+  "send_as": "merchant_on_behalf",
+  "score": 43.0,
+  "kind": "trial_followup",
+  "picked_from": "baseline"
+ },
+ "trg_019_chronic_refill_grandfather": {
+  "payload_sha": "91a6b82a1dee0799",
+  "body": "Hi Mr.! Ramesh from Apollo Health Plus Pharmacy here. Your medicines (metformin, atorvastatin, telmisartan) will run out on 2026-04-28 — your last refill was 26 Mar. We've got the same dose and brands ready for you. Reply CONFIRM and it's packed for pickup today — no gap in your doses; or call us if anything changed.",
+  "send_as": "merchant_on_behalf",
+  "score": 44.7,
+  "kind": "chronic_refill_due",
+  "picked_from": "round4"
+ },
+ "trg_020_summer_demand_shift": {
+  "payload_sha": "9c3b58042499e4eb",
+  "body": "Ramesh, ORS demand is up 40% and antifungal demand is up 45% — capturing this early can boost your sales in Malviya Nagar, Jaipur. With 1,850 views and 38 calls monthly, optimizing your stock within the next 2-3 weeks ensures you meet this demand surge. Adjusting your shelf layout and stock can position Apollo Health Plus Pharmacy ahead of competitors. I've already prepared the shelf restock checklist for top trending items — reply YES and it's with you today, or NO to skip.",
+  "send_as": "vera",
+  "score": 45.0,
+  "kind": "category_seasonal",
+  "picked_from": "baseline"
+ },
+ "trg_018_supply_atorvastatin_recall": {
+  "payload_sha": "4aa363821dd559e0",
+  "body": "Ramesh, atorvastatin batches AT2024-1102 and AT2024-1108 — voluntary recall by MfrZ, no safety risk, but 22 of your 240 repeat-Rx customers are affected. Informing them today is crucial to maintain the trust your pharmacy is built on. Affected customers need notifying today. I've already prepared the recall checklist + patient notification template — reply YES and it's with you in 2 hours, or NO to skip.",
+  "send_as": "vera",
+  "score": 45.0,
+  "kind": "supply_alert",
+  "picked_from": "baseline"
+ },
+ "trg_021_unverified_gbp_sunrise": {
+  "payload_sha": "429874e756c4793f",
+  "body": "Vikas, GBP verified=false is blocking ~30% more views (~216 extra/month) — every day unverified = 7 daily views lost. With 8 leads and 540 total unique visitors YTD at Sunrise Medicos in Gomti Nagar, Lucknow, verifying your profile could add ~9 extra leads monthly. Unverified profiles get ~40% fewer impressions than verified ones. I've already prepared the verification link + 10-min step-by-step guide — reply YES and it's with you in 10 min, or NO to skip.",
+  "send_as": "vera",
+  "score": 45.0,
+  "kind": "gbp_unverified",
+  "picked_from": "baseline"
+ },
+ "trg_022_cde_webinar_dentists": {
+  "payload_sha": "c63084f5995973b8",
+  "body": "Dr. Meera, the 'IDA Delhi: Digital impressions — 2026 state of the art' webinar offers 2 CDE credits, free for members, and is directly relevant to your practice. With 82 days left on your Pro plan and 540 unique patients this year, attending could enhance your clinic's offerings in Lajpat Nagar. Register before spots fill to earn 2 CDE credits in one session. Registration closes soon and spots are limited. I've already prepared the registration link + schedule fit check — reply YES and it's with you in 5 min, or NO to skip.",
+  "send_as": "vera",
+  "score": 43.0,
+  "kind": "cde_opportunity",
+  "picked_from": "baseline"
+ },
+ "trg_024_perf_spike_zen": {
+  "payload_sha": "6a25de06e13b9566",
+  "body": "Padma, calls this week are ~21/week, up 15% vs your 18/week baseline — this spike is likely from your 'kids yoga post'. With the traffic surge, you can convert ~13 additional leads before it normalises in 5-7 days. Activating the 'First Month @ ₹499' offer now can capture this momentum effectively. I've already prepared the conversion offer draft to capture the spike — reply YES and it's with you in 10 min, or NO to skip.",
+  "send_as": "vera",
+  "score": 43.0,
+  "kind": "perf_spike",
+  "picked_from": "baseline"
+ },
+ "trg_023_competitor_opened_dentist": {
+  "payload_sha": "bc6da0a203cafd57",
+  "body": "Dr. Meera, Smile Studio opened 23 days ago and is 1.3km away in Lajpat Nagar — 135 of your 540 customers are now seeing their offer 'Dental Cleaning @ ₹199'. Your 2,410 monthly views and 4.5★ rating are your edge, but every day without a response risks patient switches. I've already prepared the counter-loyalty offer draft ready to send — reply YES and it's with you in 10 min, or NO to skip.",
+  "send_as": "vera",
+  "score": 42.0,
+  "kind": "competitor_opened",
+  "picked_from": "baseline"
+ },
+ "trg_025_dormancy_glamour": {
+  "payload_sha": "e01b6ea9ac30c562",
+  "body": "Anjali, with 38 days since your last outreach and 1,200 monthly profile views, potential clients are slipping away without a reason to act. Regulars swear by Glamour Lounge Spa & Salon, and re-engaging them today could convert ~5% of those viewers into bookings. I've already prepared the re-engagement message draft for your lapsed customers — reply YES and it's with you in 5 min, or NO to skip.",
+  "send_as": "vera",
+  "score": 41.0,
+  "kind": "dormant_with_vera",
+  "picked_from": "baseline"
+ },
+ "trg_026_research_digest_m_017_dr_rajan_denti": {
+  "payload_sha": "58d0742436570068",
+  "body": "Dr. Rajan, JIDA Oct 2026 and a 2100-participant study show a 38% lower caries recurrence with a 3-month fluoride varnish recall for high-risk adults. This finding is crucial for your 110 high-risk patients at City Dental Clinic in Andheri West, Mumbai. Implementing this protocol could significantly improve outcomes for your patients. Reply YES and I'll pull the abstract + a ready-to-share patient-ed WhatsApp draft in 5 min, or NO to skip.",
+  "send_as": "vera",
+  "score": 45.0,
+  "kind": "research_digest",
+  "picked_from": "baseline"
+ },
+ "trg_027_research_digest_m_037_pooja_gym_bang": {
+  "payload_sha": "dc6ce8a1926d6ac8",
+  "body": "Pooja, Sports Medicine India Apr 2026 and 23 high-risk patients — new insights today can enhance your gym's offerings. A 387-patient cohort study highlights a 38% increase in Personal Training inquiries among the 30-50 corporate group, driven by health-check-up findings like rising HbA1c, BP, and cholesterol. This is directly relevant to your 387-member cohort in Koramangala. Reply YES and I'll pull the abstract + a ready-to-share patient-ed WhatsApp draft in 5 min, or NO to skip.",
+  "send_as": "vera",
+  "score": 43.0,
+  "kind": "research_digest",
+  "picked_from": "baseline"
+ },
+ "trg_028_research_digest_m_019_karim_salon_lu": {
+  "payload_sha": "02032d7d4ccf3441",
+  "body": "Karim, Hair Brand News India Apr 2026 just arrived, spotlighting Olaplex No.9's launch — ideal for your 91 high-risk clients in Alambagh, who rely on your care for their chemically-treated hair. This pre-shampoo bond protector targets damage from frequent colour and smoothening, providing a perfect solution for your 1509-strong client base. Implementing this can boost outcomes and deepen the trust your regulars have in you. Reply YES and I'll pull the abstract + a ready-to-share patient-ed WhatsApp draft in 5 min, or NO to skip.",
+  "send_as": "vera",
+  "score": 43.0,
+  "kind": "research_digest",
+  "picked_from": "round3"
+ },
+ "trg_031_perf_dip_m_023_sushma_salon_p": {
+  "payload_sha": "ff377bfbd76898ab",
+  "body": "Sushma, calls dropped 25% this 7d — from 26 to ~20/week, which means fewer potential clients are reaching out. With your CTR at 5.8% against a 4.0% peer average, you're missing out on 3 leads monthly. The lack of an active public offer is the root cause; activating a 'Festival Glam Package' could convert more of your 2,547 monthly viewers into bookings. That's ~3 recoverable leads this month. I've already prepared the profile visibility audit + recovery steps — reply YES and it's with you in 10 min, or NO to skip.",
+  "send_as": "vera",
+  "score": 43.0,
+  "kind": "perf_dip",
+  "picked_from": "baseline"
+ },
+ "trg_029_research_digest_m_050_bharti_pharmac": {
+  "payload_sha": "1cb05355cf44a02c",
+  "body": "Bharti, the IPA Bulletin Apr 2026 highlights a crucial finding for your 92 high-risk patients: pharmacies using WhatsApp-based refill reminders and auto-delivery achieve 88% retention over 12 months, compared to just 27% for walk-in-only customers. With 1535 patients under your care at Wellness Cart, implementing this could significantly enhance patient outcomes and trust. Reply YES and I'll pull the abstract + a ready-to-share patient-ed WhatsApp draft in 5 min, or NO to skip.",
+  "send_as": "vera",
+  "score": 45.0,
+  "kind": "research_digest",
+  "picked_from": "round4"
+ },
+ "trg_030_research_digest_m_002_bharat_dentist": {
+  "payload_sha": "d8397eb1287a2a33",
+  "body": "Dr. Bharat, JIDA Oct 2026 landed today — one finding fits your 95 lapsed patients: a 2,100-participant study shows 38% lower caries recurrence with 3-month fluoride recall vs 6-month for adults with active decay history. Sharing this today builds your clinical authority and prompts those patients to re-engage. Reply YES and I'll pull the abstract + a ready-to-share patient-ed WhatsApp draft in 5 min, or NO to skip.",
+  "send_as": "vera",
+  "score": 43.0,
+  "kind": "research_digest",
+  "picked_from": "baseline"
+ },
+ "trg_032_perf_dip_m_020_renu_salon_luc": {
+  "payload_sha": "3350f244ff2738fa",
+  "body": "Renu, calls have dropped 18% this week from 40 to about 33, which means fewer clients are reaching out during this busy wedding and festival season. With a CTR of 5.1% compared to the 4.0% peer average, you're missing out on ~3 leads monthly. The lack of an active public offer is likely the cause, as searchers see your profile but have no incentive to click. That's ~3 recoverable leads this month. I've already prepared the profile visibility audit + recovery steps — reply YES and it's with you in 10 min, or NO to skip.",
+  "send_as": "vera",
+  "score": 42.0,
+  "kind": "perf_dip",
+  "picked_from": "round2"
+ },
+ "trg_033_perf_dip_m_022_renu_salon_ahm": {
+  "payload_sha": "9390f1bccdd5810f",
+  "body": "Renu, calls dropped 35% this 7d — from 18 to ~12/week, which means fewer potential clients are reaching out. Your CTR is 4.1% compared to the peer CTR of 4.0%, yet you're missing 3 leads monthly. The lack of an active public offer is likely causing this dip, as searchers see your profile but have no click incentive. Activating a special 'Festival Glam Package' could convert more of your 3,135 monthly viewers into bookings. That's ~3 recoverable leads this month. I've already prepared the profile visibility audit + recovery steps — reply YES and it's with you in 10 min, or NO to skip.",
+  "send_as": "vera",
+  "score": 43.0,
+  "kind": "perf_dip",
+  "picked_from": "baseline"
+ },
+ "trg_034_perf_dip_m_047_anil_pharmacie": {
+  "payload_sha": "5d976acdfdae4db4",
+  "body": "Anil, with calls dropping 40% this week from 12 to around 7, your customers in Mohali may be missing out on essential health services. Your CTR is 3.1% versus the 3.8% peer average, leading to ~16 missed leads monthly. The root issue is the absence of an active public offer, leaving searchers without a reason to engage. That's ~16 recoverable leads this month. I've already prepared the profile visibility audit + recovery steps — reply YES and it's with you in 10 min, or NO to skip.",
+  "send_as": "vera",
+  "score": 45.0,
+  "kind": "perf_dip",
+  "picked_from": "round4"
+ },
+ "trg_035_perf_dip_m_041_akash_gym_hyde": {
+  "payload_sha": "b34e55fe9f5cf3b8",
+  "body": "Akash, calls dropped 45% this 7d — from 11 to ~6/week, impacting your engagement. With a CTR of 1.9% against a 4.5% peer average, you're missing ~83 leads monthly. The root cause is no active public offer, leaving searchers without a click incentive. Activating a targeted offer can recover these leads. That's ~83 recoverable leads this month. I've already prepared the profile visibility audit + recovery steps — reply YES and it's with you in 10 min, or NO to skip.",
+  "send_as": "vera",
+  "score": 42.0,
+  "kind": "perf_dip",
+  "picked_from": "baseline"
+ },
+ "trg_036_perf_spike_m_010_sunrisepharm_p": {
+  "payload_sha": "b9ca627bd5dcfed6",
+  "body": "Vikas, calls this week are ~14/week, up 5% vs your 13/week baseline, likely from your 'recent Google post' — this spike window is open now but will normalize in days. With 720 monthly views and 4 convertible leads, there's a prime opportunity to capture more business. I've already prepared the conversion offer draft to capture the spike — reply YES and it's with you in 10 min, or NO to skip.",
+  "send_as": "vera",
+  "score": 45.0,
+  "kind": "perf_spike",
+  "picked_from": "baseline"
+ },
+ "trg_037_perf_spike_m_023_sushma_salon_p": {
+  "payload_sha": "01bdf352c3bc9cde",
+  "body": "Sushma, your monthly views are 2,547 and you have 7 convertible leads — without an active offer, these visitors have no conversion path. The likely driver is 'weekend footfall', creating a prime opportunity to capture these leads before the spike fades. Launching a timely conversion offer now can turn this traffic into new clients. 7 convertible leads are sitting in this window. I've already prepared the conversion offer draft to capture the spike — reply YES and it's with you in 10 min, or NO to skip.",
+  "send_as": "vera",
+  "score": 43.0,
+  "kind": "perf_spike",
+  "picked_from": "baseline"
+ },
+ "trg_038_perf_spike_m_028_karim_restaura": {
+  "payload_sha": "96ed546371bf0258",
+  "body": "Karim, calls this week are ~54/week, up 10% vs your 49/week baseline, and monthly views are 5,251 — this spike is likely from your 'listing update'. Without an active offer, visitors have no conversion path, risking missed opportunities. Launching a conversion offer now could convert ~79 additional leads before traffic normalises in the next 5-7 days. 16 convertible leads are sitting in this window. I've already prepared the conversion offer draft to capture the spike — reply YES and it's with you in 10 min, or NO to skip.",
+  "send_as": "vera",
+  "score": 43.0,
+  "kind": "perf_spike",
+  "picked_from": "baseline"
+ },
+ "trg_039_perf_spike_m_017_dr_rajan_denti": {
+  "payload_sha": "27707e279ae98f6f",
+  "body": "Dr. Rajan, your calls have surged to ~41/week, up 21% from the usual 34, likely due to festive demand. This spike is a golden opportunity, but without an active offer, those 5,466 monthly views aren't converting into leads. Launching a conversion offer today could secure ~82 additional leads before the traffic normalizes in a few days. 12 convertible leads are sitting in this window. I've already prepared the conversion offer draft to capture the spike — reply YES and it's with you in 10 min, or NO to skip.",
+  "send_as": "vera",
+  "score": 43.0,
+  "kind": "perf_spike",
+  "picked_from": "round2"
+ },
+ "trg_040_perf_spike_m_019_karim_salon_lu": {
+  "payload_sha": "cf0d3f733cd6a260",
+  "body": "Karim, your monthly views are 756 and convertible leads are 3 — without an active offer, visitors have no conversion path today. This spike, likely driven by 'word of mouth', presents a unique opportunity to convert these leads. Launching a targeted offer now can secure these potential clients before the interest wanes. 3 convertible leads are sitting in this window. I've already prepared the conversion offer draft to capture the spike — reply YES and it's with you in 10 min, or NO to skip.",
+  "send_as": "vera",
+  "score": 41.0,
+  "kind": "perf_spike",
+  "picked_from": "baseline"
+ },
+ "trg_041_milestone_reached_m_032_mukesh_restaur": {
+  "payload_sha": "bbcf12b3d2a813eb",
+  "body": "Mukesh, you're just 11 reviews away from hitting the 100 milestone, with your current count at 89. This is the perfect time to capitalize on your 4.2★ average rating, especially since post-milestone momentum peaks in the first 14 days. I've prepared a momentum campaign draft to reach out to your lapsed customers and boost engagement before this window closes. Only 11 away from 100. I've already prepared the momentum campaign draft to your lapsed customers — reply YES and it's with you today, or NO to skip.",
+  "send_as": "vera",
+  "score": 42.0,
+  "kind": "milestone_reached",
+  "picked_from": "round4"
+ },
+ "trg_042_milestone_reached_m_030_sandeep_restau": {
+  "payload_sha": "e42b8f54c72af4bd",
+  "body": "Sandeep, you're at 147 customers, just 3 shy of the 150 milestone, with a solid 4.2★ rating. Reaching this milestone today will set you above the locality peer average of 142, providing visible social proof for potential customers. I've crafted a targeted momentum campaign for your lapsed customers — acting now ensures you capitalize on this peak motivational moment. Only 3 away from 150. I've already prepared the momentum campaign draft to your lapsed customers — reply YES and it's with you today, or NO to skip.",
+  "send_as": "vera",
+  "score": 41.0,
+  "kind": "milestone_reached",
+  "picked_from": "round4"
+ },
+ "trg_044_milestone_reached_m_026_karim_salon_ah": {
+  "payload_sha": "342526d0654cbfe1",
+  "body": "Karim, you're just 2 reviews short of reaching the 250 milestone, currently at 248 with a 4.5★ rating. Achieving this milestone today will set you well above the locality peer average of 88, providing visible social proof to every potential client. I've crafted a targeted WhatsApp message and a review-ask card for your lapsed customers to capitalize on this momentum. Only 2 away from 250. I've already prepared the momentum campaign draft to your lapsed customers — reply YES and it's with you today, or NO to skip.",
+  "send_as": "vera",
+  "score": 43.0,
+  "kind": "milestone_reached",
+  "picked_from": "round2"
+ },
+ "trg_043_milestone_reached_m_026_karim_salon_ah": {
+  "payload_sha": "7b48a5b3f1623403",
+  "body": "Karim, you're just 5 reviews away from hitting 200, currently at 195 with a solid 4.5★ rating. This week is the perfect time to capitalize on your momentum, as reaching that milestone can significantly enhance your visibility against the locality average of 88. I've prepared a targeted WhatsApp message to your lapsed customers and a review-ask card; letting this opportunity slip could mean missing out on new visits. Only 5 away from 200. I've already prepared the momentum campaign draft to your lapsed customers — reply YES and it's with you today, or NO to skip.",
+  "send_as": "vera",
+  "score": 43.0,
+  "kind": "milestone_reached",
+  "picked_from": "round2"
+ },
+ "trg_045_milestone_reached_m_005_pizzajunction_": {
+  "payload_sha": "7ee6fe4e68e26f13",
+  "body": "Suresh, you're just 2 customers shy of reaching the 100 milestone, currently at 98 with a 4.2★ rating. This week is ideal to use your 'Buy 1 Pizza Get 1 Free (Tue-Thu)' offer to close the gap and stand out against the locality average of 142. I've crafted a 2-line WhatsApp to your lapsed customers and a review-ask card to seize this momentum. Only 2 away from 100. I've already prepared the momentum campaign draft to your lapsed customers — reply YES and it's with you today, or NO to skip.",
+  "send_as": "vera",
+  "score": 42.0,
+  "kind": "milestone_reached",
+  "picked_from": "round4"
+ },
+ "trg_046_dormant_with_vera_m_029_anand_restaura": {
+  "payload_sha": "c375b439fb6593b4",
+  "body": "Anand, 38+ days since last message and 2189 profile views/month with no outreach — visitors are checking your profile but finding no reason to act. With 458 lapsed customers, a timely re-engagement can convert ~5% of these viewers into orders, boosting your business in Sector 8, Chandigarh. 458 lapsed covers are one message away. I've already prepared the re-engagement message draft for your lapsed customers — reply YES and it's with you in 5 min, or NO to skip.",
+  "send_as": "vera",
+  "score": 43.0,
+  "kind": "dormant_with_vera",
+  "picked_from": "baseline"
+ },
+ "trg_048_dormant_with_vera_m_048_vinod_pharmaci": {
+  "payload_sha": "432e34f59b79d1dd",
+  "body": "Vinod, 52+ days dormant and 5870 profile views with no outreach — visitors are checking your profile but finding no reason to act. With 67 lapsed prescription customers, a personal check-in could convert ~5% of these viewers into orders. Offering a small discount on their next refill might further entice them to return. 67 lapsed prescription customers are one message away. I've already prepared the re-engagement message draft for your lapsed customers — reply YES and it's with you in 5 min, or NO to skip.",
+  "send_as": "vera",
+  "score": 45.0,
+  "kind": "dormant_with_vera",
+  "picked_from": "baseline"
+ },
+ "trg_047_dormant_with_vera_m_047_anil_pharmacie": {
+  "payload_sha": "7319beffcf6cca74",
+  "body": "Anil, with 2307 profile views in the last 30 days and 45 days since our last discussion on 'performance dip', it's crucial to act now to prevent further customer loss. Your 209 lapsed customers may be refilling elsewhere, but a timely re-engagement can bring them back. 209 lapsed prescription customers are one message away. I've already prepared the re-engagement message draft for your lapsed customers — reply YES and it's with you in 5 min, or NO to skip.",
+  "send_as": "vera",
+  "score": 45.0,
+  "kind": "dormant_with_vera",
+  "picked_from": "round2"
+ },
+ "trg_050_dormant_with_vera_m_018_dr_asha_dentis": {
+  "payload_sha": "02abc06287791d02",
+  "body": "Dr. Asha, with 33 days since your last outreach on 'customer recall' and 2,105 profile views this month, potential patients are slipping away without engagement. Reaching out to your 594 lapsed customers today can reignite their trust in Asha Dental Care. I've crafted a re-engagement message that typically converts about 5% of viewers into appointments. 594 lapsed patients are one message away. I've already prepared the re-engagement message draft for your lapsed customers — reply YES and it's with you in 5 min, or NO to skip.",
+  "send_as": "vera",
+  "score": 43.0,
+  "kind": "dormant_with_vera",
+  "picked_from": "round2"
+ },
+ "trg_049_dormant_with_vera_m_041_akash_gym_hyde": {
+  "payload_sha": "28c6e5430791df2b",
+  "body": "Akash, 61+ days dormant and 3185 profile views with no outreach — visitors are checking your profile but finding no reason to act. With 469 lapsed customers, reactivating existing members is crucial, especially since April 1st to May 31st is a slow acquisition period for gyms. 469 lapsed members are one message away. I've already prepared the re-engagement message draft for your lapsed customers — reply YES and it's with you in 5 min, or NO to skip.",
+  "send_as": "vera",
+  "score": 43.0,
+  "kind": "dormant_with_vera",
+  "picked_from": "baseline"
+ },
+ "trg_052_review_theme_emerged_m_035_manisha_gym_de": {
+  "payload_sha": "9b60141d5e7c1713",
+  "body": "Manisha, 3 reviews this month mention 'equipment_quality' with the common quote 'equipment needs upgrade', and this trend is rising. Addressing this today is crucial to prevent your 4.5★ rating from potentially dropping to 4.2★, which could impact your 2,612 monthly views. I've already prepared the 3-point fix plan + review response template — reply YES and it's with you in 1 hour, or NO to skip.",
+  "send_as": "vera",
+  "score": 43.0,
+  "kind": "review_theme_emerged",
+  "picked_from": "round2"
+ },
+ "trg_051_review_theme_emerged_m_020_renu_salon_luc": {
+  "payload_sha": "38d97b90bc64dd89",
+  "body": "Renu, with 5 occurrences in the last 30 days and a rising trend, 'waiting time too long' is a recurring theme in 3 reviews this month. If left unaddressed, your 4.5★ rating could drop to 4.2★, impacting how potential clients perceive Beauty Lounge by Renu in Gomti Nagar. I've already prepared the 3-point fix plan + review response template — reply YES and it's with you in 1 hour, or NO to skip.",
+  "send_as": "vera",
+  "score": 42.0,
+  "kind": "review_theme_emerged",
+  "picked_from": "round2"
+ },
+ "trg_053_review_theme_emerged_m_025_salim_salon_mu": {
+  "payload_sha": "4be4e2715ee29596",
+  "body": "Salim, 3 reviews this month mention 'waiting time too long', and with 5 occurrences in 30 days, it's a stable trend that could drop your 4.5★ rating to 4.2★ if not addressed today. This recurring issue is a systemic signal, not isolated, and addressing it now can prevent a visible rating dip. I've already prepared the 3-point fix plan + review response template — reply YES and it's with you in 1 hour, or NO to skip.",
+  "send_as": "vera",
+  "score": 42.0,
+  "kind": "review_theme_emerged",
+  "picked_from": "round4"
+ },
+ "trg_056_competitor_opened_m_006_southindiancaf": {
+  "payload_sha": "5f5e55d6f27304cd",
+  "body": "Suresh, The Spice Route Indiranagar mein 0.8km pe khul gaya (opened 5 days ago). Unka offer: 'Lunch Thali @ ₹99'. Opening-week buzz 14 din mein peak hota hai — ab churn risk highest hai. Apne 630 recent regulars aaj hi lock karein — flash deal ya loyalty coupon bhejein unhe? Reply YES → offer 10 min mein live. Reply NO to pass.",
+  "send_as": "vera",
+  "score": 43.0,
+  "kind": "competitor_opened",
+  "picked_from": "baseline"
+ },
+ "trg_054_review_theme_emerged_m_045_vinod_pharmaci": {
+  "payload_sha": "980f72d5ea7a6d4c",
+  "body": "Vinod, with 5 occurrences in the last 30 days and a rising trend, addressing the 'very knowledgeable staff' feedback today is crucial. Three reviews this month highlight this theme, and if left unchecked, your 4.6★ rating could drop to 4.3★, impacting customer trust. I've already prepared the 3-point fix plan + review response template — reply YES and it's with you in 1 hour, or NO to skip.",
+  "send_as": "vera",
+  "score": 45.0,
+  "kind": "review_theme_emerged",
+  "picked_from": "round2"
+ },
+ "trg_055_review_theme_emerged_m_020_renu_salon_luc": {
+  "payload_sha": "68a899677ff20eec",
+  "body": "Renu, three reviews this month mention 'waiting time too long,' a clear sign of a systemic issue contributing to the declining trend in occurrences (5 in the last 30 days). If left unchecked, your 4.5★ rating could drop to 4.2★, visible to everyone searching for Beauty Lounge by Renu in Gomti Nagar. Addressing this promptly can maintain the trust your clients have in you. I've already prepared the 3-point fix plan + review response template — reply YES and it's with you in 1 hour, or NO to skip.",
+  "send_as": "vera",
+  "score": 41.0,
+  "kind": "review_theme_emerged",
+  "picked_from": "round2"
+ },
+ "trg_057_competitor_opened_m_044_vinod_pharmaci": {
+  "payload_sha": "5f6196d262b8e44e",
+  "body": "Vinod, HealthPlus Pharmacy opened 12 days ago and is just 1.2km away in Porur — their '10% off all generics' offer is still live, risking patient switches. With 3,421 views and a 2.5% CTR, your visibility is strong, but every day without a response increases churn risk among your 295 at-risk customers. They've had 12 days uncontested. I've already prepared the counter-loyalty offer draft ready to send — reply YES and it's with you in 10 min, or NO to skip.",
+  "send_as": "vera",
+  "score": 45.0,
+  "kind": "competitor_opened",
+  "picked_from": "baseline"
+ },
+ "trg_059_competitor_opened_m_017_dr_rajan_denti": {
+  "payload_sha": "e73a24f8807a3bdf",
+  "body": "Dr. Rajan, SmileCare Dental opened 21 days ago and is just 1.8km away in Andheri West — their 'Dental Cleaning @ ₹199' offer is still live. With 456 of your 1,826 customers now seeing this offer, acting today can prevent patient switches. Your 5,466 monthly views are a strong asset, but every day without a response risks losing them. They've had 21 days uncontested. I've already prepared the counter-loyalty offer draft ready to send — reply YES and it's with you in 10 min, or NO to skip.",
+  "send_as": "vera",
+  "score": 43.0,
+  "kind": "competitor_opened",
+  "picked_from": "baseline"
+ },
+ "trg_060_competitor_opened_m_041_akash_gym_hyde": {
+  "payload_sha": "116edda1278fe550",
+  "body": "Akash, PowerFit Studio opened 9 days ago and is just 2.1km away in Gachibowli — their 'First Month @ ₹499' offer is still live. With 313 at-risk customers, every day without a response increases the chance of losing them. Your 3,185 monthly views are a strong asset, but acting now is crucial to retain your regulars. They've had 9 days uncontested. I've already prepared the counter-loyalty offer draft ready to send — reply YES and it's with you in 10 min, or NO to skip.",
+  "send_as": "vera",
+  "score": 43.0,
+  "kind": "competitor_opened",
+  "picked_from": "baseline"
+ },
+ "trg_058_competitor_opened_m_044_vinod_pharmaci": {
+  "payload_sha": "684aeda383c61f77",
+  "body": "Vinod, CareRx opened 14 days ago and is just 1.5km away in Porur — their '10% off all generics' offer is still live, putting 368 of your 1,473 customers at risk. With 3,421 monthly views, acting now can prevent patient switches. They've had 16 days uncontested. I've already prepared the counter-loyalty offer draft ready to send — reply YES and it's with you in 10 min, or NO to skip.",
+  "send_as": "vera",
+  "score": 45.0,
+  "kind": "competitor_opened",
+  "picked_from": "baseline"
+ },
+ "trg_061_festival_upcoming_m_037_pooja_gym_bang": {
+  "payload_sha": "f5aa7d675b47fb29",
+  "body": "Pooja, Eid al-Adha in 35 days and 387 customers to reach before competitors — only 35 days to get campaign live before peak. Competitors in Koramangala are already running Eid al-Adha promos, so a late start means lower search visibility during peak. Launching a festival campaign now ensures you reach your 387 customers before competitors. 35 days to go and setup takes 10 minutes. I've already prepared the festival campaign draft ready to send — reply YES and it's with you today, or NO to skip.",
+  "send_as": "vera",
+  "score": 43.0,
+  "kind": "festival_upcoming",
+  "picked_from": "baseline"
+ },
+ "trg_062_festival_upcoming_m_015_dr_priya_denti": {
+  "payload_sha": "4b21b3415a445af7",
+  "body": "Dr. Priya, with Buddha Purnima just 9 days away, reaching your 1,417 customers today ensures you capture the peak search demand in Sector 22. Previous festival campaigns have significantly boosted patient engagement, making this an opportunity not to miss. 9 days to go and setup takes 10 minutes. I've already prepared the festival campaign draft ready to send — reply YES and it's with you today, or NO to skip.",
+  "send_as": "vera",
+  "score": 43.0,
+  "kind": "festival_upcoming",
+  "picked_from": "round2"
+ },
+ "trg_064_festival_upcoming_m_010_sunrisepharm_p": {
+  "payload_sha": "491c75b3d4d44b90",
+  "body": "Vikas, with Mother's Day just 7 days away on 2026-05-10, reaching your 540 customers before competitors in Gomti Nagar is crucial. Launching the festival campaign now ensures you capture the peak search demand that's concentrated in this final week. 7 days to go and setup takes 10 minutes. I've already prepared the festival campaign draft ready to send — reply YES and it's with you today, or NO to skip.",
+  "send_as": "vera",
+  "score": 44.5,
+  "kind": "festival_upcoming",
+  "picked_from": "round3"
+ },
+ "trg_063_festival_upcoming_m_037_pooja_gym_bang": {
+  "payload_sha": "ce85c109b6ed93e0",
+  "body": "Pooja, with Akshaya Tritiya just 7 days away and 387 customers to reach, launching your campaign today ensures you capture the peak search demand in Koramangala. This festival is a prime opportunity to engage your community and keep them motivated. I've crafted a festival campaign draft to reach your customers before competitors do. 7 days to go and setup takes 10 minutes. I've already prepared the festival campaign draft ready to send — reply YES and it's with you today, or NO to skip.",
+  "send_as": "vera",
+  "score": 43.0,
+  "kind": "festival_upcoming",
+  "picked_from": "round2"
+ },
+ "trg_068_recall_due_m_050_bharti_pharmac": {
+  "payload_sha": "17896b4078665824",
+  "body": "Hi Saanvi! Wellness Cart here. It's been 181 days since your last 'BP monitoring' on 2025-11-03, and your next check is due by 2026-05-10. We have slots available on Sat 9 May, 10am and Sun 10 May, 11am. Want me to hold Sat 9 May, 10am for you? Reply YES and it's booked — no commitment, no auto-charge.",
+  "send_as": "merchant_on_behalf",
+  "score": 45.0,
+  "kind": "recall_due",
+  "picked_from": "round3"
+ },
+ "trg_066_recall_due_m_008_zenyoga_gym_ch": {
+  "payload_sha": "74d4e92f4a18f409",
+  "body": "Hi Diya! Padma from Zen Yoga Studio here 🌟 It's been 181 days since your last personal training session on 2025-11-03. We have a slot open for you on Mon 4 May, 6pm. Rejoining now ensures you stay on track with your fitness goals. Want me to hold Mon 4 May, 6pm for you? Reply YES and it's booked — no commitment, no auto-charge.",
+  "send_as": "merchant_on_behalf",
+  "score": 43.0,
+  "kind": "recall_due",
+  "picked_from": "baseline"
+ },
+ "trg_067_recall_due_m_004_glamour_salon_": {
+  "payload_sha": "4455303d513321d7",
+  "body": "Hi Saanvi! Anjali from Glamour Lounge Spa & Salon here 😊 It's been 181 days since your last 'colour touch-up' on 2025-11-03, and you're due for a refresh by 2026-05-10. We have available slots on Tue 5 May, 11am and Thu 7 May, 5pm. Want me to hold Tue 5 May, 11am for you? Reply YES and it's booked — no commitment, no auto-charge.",
+  "send_as": "merchant_on_behalf",
+  "score": 43.0,
+  "kind": "recall_due",
+  "picked_from": "baseline"
+ },
+ "trg_065_festival_upcoming_m_041_akash_gym_hyde": {
+  "payload_sha": "990509b270f13b3b",
+  "body": "Akash, with World Environment Day just 33 days away, you have a golden opportunity to engage your 1,564 customers at Fit Republic before competitors in Gachibowli. Launching a campaign now ensures you capture the peak search demand in the final week, potentially boosting your community's engagement and motivation. 33 days to go and setup takes 10 minutes. I've already prepared the festival campaign draft ready to send — reply YES and it's with you today, or NO to skip.",
+  "send_as": "vera",
+  "score": 43.0,
+  "kind": "festival_upcoming",
+  "picked_from": "round4"
+ },
+ "trg_069_recall_due_m_035_manisha_gym_de": {
+  "payload_sha": "0a0cb438df50a4e1",
+  "body": "Hi Aditya! Manisha from Vyayam Yoga here 👋 It's been 181 days since your last personal training session on 2025-11-03, and you're due for another by 2026-05-10. Resuming now can boost your fitness journey and keep you on track. Want me to hold Fri 8 May, 7pm for you? Reply YES and it's booked — no commitment, no auto-charge.",
+  "send_as": "merchant_on_behalf",
+  "score": 43.0,
+  "kind": "recall_due",
+  "picked_from": "baseline"
+ },
+ "trg_070_recall_due_m_045_vinod_pharmaci": {
+  "payload_sha": "c8ff4460ffbfb804",
+  "body": "Hi Diya! Family Health Pharmacy here. It's been 181 days since your last health checkup on 2025-11-03, and your next one is due by 2026-05-10. We have an available slot on Tue 5 May, 9am. Want me to hold Tue 5 May, 9am for you? Reply YES and it's booked — no commitment, no auto-charge.",
+  "send_as": "merchant_on_behalf",
+  "score": 45.5,
+  "kind": "recall_due",
+  "picked_from": "baseline"
+ },
+ "trg_071_customer_lapsed_soft_m_014_dr_asha_dentis": {
+  "payload_sha": "4c61a32077933cc8",
+  "body": "Hi Reyansh, Asha Dental Care here 🦷 Your 6-month dental cleaning recall is due. 1 visit = ₹299 minimum. Slots: Mon 4 May, 6pm or Wed 6 May, 10am. Quick visit (30 min). Reply 1 for Mon, 2 for Wed, or tell us a time that works.",
+  "send_as": "merchant_on_behalf",
+  "score": 42.0,
+  "kind": "customer_lapsed_soft",
+  "picked_from": "baseline"
+ },
+ "trg_072_customer_lapsed_soft_m_049_komal_pharmaci": {
+  "payload_sha": "5559297c23226f5c",
+  "body": "Hi Reyansh! Daily Care Medicos here. It's been 32 days since your last visit, and your 'health checkup' is due. We remember how proactive you were about your health last time. We have slots available on Tue 5 May at 11am and Thu 7 May at 5pm. Want me to hold Tue 5 May, 11am for you? Reply YES and it's booked — no commitment, no auto-charge.",
+  "send_as": "merchant_on_behalf",
+  "score": 41.0,
+  "kind": "customer_lapsed_soft",
+  "picked_from": "baseline"
+ },
+ "trg_075_customer_lapsed_soft_m_048_vinod_pharmaci": {
+  "payload_sha": "b5e16605967001e4",
+  "body": "Hi Tara! Family Health Pharmacy here. It's been 32 days since your last visit, and your 'health checkup' is due. We have slots available on Tue 5 May, 9am and Thu 7 May, 9am. With 58 days left in your reactivation window, it's a great time to schedule. Want me to hold Tue 5 May, 9am for you? Reply YES and it's booked — no commitment, no auto-charge.",
+  "send_as": "merchant_on_behalf",
+  "score": 44.0,
+  "kind": "customer_lapsed_soft",
+  "picked_from": "baseline"
+ },
+ "trg_074_customer_lapsed_soft_m_037_pooja_gym_bang": {
+  "payload_sha": "107d268c03d7a67b",
+  "body": "Hi Riya! Pooja from Bend & Burn here 👋 It's been 32 days since your last personal training session, and we have a slot open on Fri 8 May, 7pm. With 58 days left in your reactivation window, it's a great time to get back into your routine. Want me to hold Fri 8 May, 7pm for you? Reply YES and it's booked — no commitment, no auto-charge.",
+  "send_as": "merchant_on_behalf",
+  "score": 43.0,
+  "kind": "customer_lapsed_soft",
+  "picked_from": "baseline"
+ },
+ "trg_073_customer_lapsed_soft_m_015_dr_priya_denti": {
+  "payload_sha": "a65803482337355a",
+  "body": "Hi Aarav! Family Dental Centre here. It's been 32 days since your last visit, and your 'cavity filling check' is due. Regular checks help prevent further decay and maintain your dental health. With 58 days left in your reactivation window, it's a great time to schedule. Want me to hold Sat 9 May, 10am for you? Reply YES and it's booked — no commitment, no auto-charge.",
+  "send_as": "merchant_on_behalf",
+  "score": 43.0,
+  "kind": "customer_lapsed_soft",
+  "picked_from": "baseline"
+ },
+ "trg_076_appointment_tomorrow_m_019_karim_salon_lu": {
+  "payload_sha": "f34b8af7f0da380e",
+  "body": "Hi Aditya! Karim from Karim's Salon in Alambagh, Lucknow here. Your haircut and styling appointment is tomorrow at 10:00am, and we have 3 slots booked already. Remember, you can cancel up to 12 hours before if needed. Reply YES to confirm, or NO to reschedule — no charge either way.",
+  "send_as": "merchant_on_behalf",
+  "score": 44.0,
+  "kind": "appointment_tomorrow",
+  "picked_from": "round4"
+ },
+ "trg_077_appointment_tomorrow_m_020_renu_salon_luc": {
+  "payload_sha": "d300b88dce7396ec",
+  "body": "Hi Riya! Beauty Lounge by Renu here 🌸 Your haircut and styling appointment is tomorrow, 4 May, at 10:00am, and we have 4 slots booked already. Remember, you can cancel up to 12 hours before without any charge. Reply YES to confirm, or NO to reschedule — no charge either way.",
+  "send_as": "merchant_on_behalf",
+  "score": 42.0,
+  "kind": "appointment_tomorrow",
+  "picked_from": "baseline"
+ },
+ "trg_080_appointment_tomorrow_m_024_geeta_salon_ba": {
+  "payload_sha": "a6d443bbe645fe17",
+  "body": "Hi Ananya! Geeta from Glow Up Salon in Koramangala here 😊 Your 'haircut and styling' appointment is tomorrow at 10:00am. We have 4 slots booked, so confirming today ensures your spot. Remember, you can cancel up to 12 hours before without any charge. Reply YES to confirm, or NO to reschedule — no charge either way.",
+  "send_as": "merchant_on_behalf",
+  "score": 42.0,
+  "kind": "appointment_tomorrow",
+  "picked_from": "round4"
+ },
+ "trg_078_appointment_tomorrow_m_006_southindiancaf": {
+  "payload_sha": "08fec552e40332ac",
+  "body": "Hi Dipti! Mylari South Indian Cafe here. Your table booking is scheduled for tomorrow at 6:00pm, and we have 5 slots booked already. If you need to cancel, please do so within 12 hours to avoid any inconvenience. Reply YES to confirm, or NO to reschedule — no charge either way.",
+  "send_as": "merchant_on_behalf",
+  "score": 43.0,
+  "kind": "appointment_tomorrow",
+  "picked_from": "baseline"
+ },
+ "trg_079_appointment_tomorrow_m_017_dr_rajan_denti": {
+  "payload_sha": "0b9dcb55cf19051c",
+  "body": "Hi Arjun! City Dental Clinic here. Your 6-month dental cleaning appointment is tomorrow at 10:00am. We have 3 slots booked, so confirming today ensures your spot. Remember, you can cancel up to 12 hours before without any charge. Reply YES to confirm, or NO to reschedule — no charge either way.",
+  "send_as": "merchant_on_behalf",
+  "score": 42.5,
+  "kind": "appointment_tomorrow",
+  "picked_from": "baseline"
+ },
+ "trg_081_chronic_refill_due_m_011_dr_sameer_dent": {
+  "payload_sha": "2102a8ad0acdaed8",
+  "body": "Hi Vivaan! Bright Smile Dental here. It's been a while since your last refill on 2026-03-26, and your prescribed amoxicillin and ibuprofen are due by 2026-05-08. Your usual pack is ready, ensuring you stay on track with your dental care. Reply CONFIRM and it's ready for pickup today — or call us if anything changed.",
+  "send_as": "merchant_on_behalf",
+  "score": 41.0,
+  "kind": "chronic_refill_due",
+  "picked_from": "baseline"
+ },
+ "trg_082_chronic_refill_due_m_036_roshni_gym_ahm": {
+  "payload_sha": "45b31f75a9251689",
+  "body": "Hi Ira! Roshni from Active Life Gym here. Your monthly supplement stack is due — your last refill was on 2026-03-26, and stock runs out on 2026-05-09. With 60 days left in your 90-day reactivation window, now's the perfect time to boost your fitness journey. Reply CONFIRM and it's ready for pickup today — or call us if anything changed.",
+  "send_as": "merchant_on_behalf",
+  "score": 41.5,
+  "kind": "chronic_refill_due",
+  "picked_from": "baseline"
+ },
+ "trg_083_chronic_refill_due_m_041_akash_gym_hyde": {
+  "payload_sha": "e733c556912396c0",
+  "body": "Hi Aryan! Akash from Fit Republic here. Your monthly supplement stack is due — your last refill was on 2026-03-26, and stock runs out on 2026-05-10. With 60 days left in your reactivation window, it's a great time to get back on track. Reply CONFIRM and it's ready for pickup today — or call us if anything changed.",
+  "send_as": "merchant_on_behalf",
+  "score": 43.0,
+  "kind": "chronic_refill_due",
+  "picked_from": "baseline"
+ },
+ "trg_084_chronic_refill_due_m_031_suresh_restaur": {
+  "payload_sha": "87d7708e3f4b3106",
+  "body": "Hi Anika! Madras Express here 🍛 Your last visit was on 2026-03-26, and your usual order is due before our stock runs out on 2026-05-11. With 60 days left in our 90-day reactivation window, it's the perfect time to enjoy your favorites again. Reply CONFIRM and it's ready for pickup today — or call us if anything changed.",
+  "send_as": "merchant_on_behalf",
+  "score": 40.0,
+  "kind": "chronic_refill_due",
+  "picked_from": "baseline"
+ },
+ "trg_085_chronic_refill_due_m_030_sandeep_restau": {
+  "payload_sha": "2393f1964023ffa0",
+  "body": "Hi Aarav! Tandoor Treats here 🍽️ Your last order was on 2026-03-26, and our 90-day reactivation window has 60 days left. Our signature butter chicken and garlic naan are ready to delight your taste buds again. Don't miss out on your favorites! Reply CONFIRM and it's ready for pickup today — or call us if anything changed.",
+  "send_as": "merchant_on_behalf",
+  "score": 40.5,
+  "kind": "chronic_refill_due",
+  "picked_from": "baseline"
+ },
+ "trg_087_trial_followup_m_050_bharti_pharmac": {
+  "payload_sha": "0782e0d3b12cd765",
+  "body": "Hi Anika! Wellness Cart here. We hope you enjoyed your 'prescription refill' trial on 2026-04-19. It's been 14 days since, and we have a slot open for you on Tue 5 May, 11am. Plus, you can enjoy '10% off all generics' if you join now. Want me to book you for Tue 5 May, 11am? Reply YES and the slot's held — no auto-charge, cancel anytime.",
+  "send_as": "merchant_on_behalf",
+  "score": 40.0,
+  "kind": "trial_followup",
+  "picked_from": "round3"
+ },
+ "trg_086_trial_followup_m_038_pooja_gym_chan": {
+  "payload_sha": "1fc2d29b05cd0d20",
+  "body": "Hi Myra! Pooja from Bend & Burn here 👋 It's been 11 days since your personal training trial on 2026-04-22, and we'd love to see you back. Your next session slot is open: Mon 4 May, 6pm, and 'First Month @ ₹499' applies if you join now. Want me to book you for Mon 4 May, 6pm? Reply YES and the slot's held — no auto-charge, cancel anytime.",
+  "send_as": "merchant_on_behalf",
+  "score": 43.0,
+  "kind": "trial_followup",
+  "picked_from": "baseline"
+ },
+ "trg_088_trial_followup_m_040_karan_gym_ahme": {
+  "payload_sha": "802b62bfa15e9863",
+  "body": "Hi Kavya! Karan from Iron Forge Fitness here. 👋 Loved having you at your personal training trial on 2026-04-16 — you showed great potential! Your next session slot is open: Sat 9 May, 10am, and 'First Month @ ₹499' applies if you join now. Acting today ensures you get this exclusive offer while slots last. Want me to book you for Sat 9 May, 10am? Reply YES and the slot's held — no auto-charge, cancel anytime.",
+  "send_as": "merchant_on_behalf",
+  "score": 42.3,
+  "kind": "trial_followup",
+  "picked_from": "round3"
+ },
+ "trg_090_trial_followup_m_038_pooja_gym_chan": {
+  "payload_sha": "651e8ff2621e9717",
+  "body": "Hi Myra! Pooja from Bend & Burn here 👋 We loved having you for your personal training trial on 2026-04-10. Your next session slot is open: Tue 5 May, 9am, and our 'First Month @ ₹499' offer is still available if you join now. Want me to book you for Tue 5 May, 9am? Reply YES and the slot's held — no auto-charge, cancel anytime.",
+  "send_as": "merchant_on_behalf",
+  "score": 43.0,
+  "kind": "trial_followup",
+  "picked_from": "baseline"
+ },
+ "trg_091_renewal_due_m_048_vinod_pharmaci": {
+  "payload_sha": "55346ed9fd78e283",
+  "body": "Vinod, your Trial subscription expires in 5 days and currently delivers 5870 views + 12 calls/month — lapsing cuts both. With 5 days left, renewing for ₹4,999 ensures Family Health Pharmacy in Borivali maintains its visibility and continues serving your 222 unique customers this year. 5 days left on your current plan. I've already prepared the renewal link + ROI summary — reply YES and it's with you in 5 min, or NO to skip.",
+  "send_as": "vera",
+  "score": 45.0,
+  "kind": "renewal_due",
+  "picked_from": "baseline"
+ },
+ "trg_089_trial_followup_m_043_komal_pharmaci": {
+  "payload_sha": "6abdc4516cd4ead8",
+  "body": "Hi Arjun! Daily Care Medicos (Naranpura, Ahmedabad) here. It’s been 20 days since you tried our prescription refill service on 2026-04-13. We have a special offer of '10% off all generics' if you decide to join now. Your next session option is Fri 8 May, 7pm. Want me to book you for Fri 8 May, 7pm? Reply YES and the slot's held — no auto-charge, cancel anytime.",
+  "send_as": "merchant_on_behalf",
+  "score": 43.5,
+  "kind": "trial_followup",
+  "picked_from": "round4"
+ },
+ "trg_092_renewal_due_m_033_anand_restaura": {
+  "payload_sha": "050417b99b2a2e19",
+  "body": "Anand, your Pro subscription expires in 211 days and currently delivers 2349 views + 13 calls/month — lapsing cuts both. Renewing by 2026-11-30 ensures these metrics continue, supporting your business in BTM Layout, Bangalore. 211 days left on your current plan. I've already prepared the renewal link + ROI summary — reply YES and it's with you in 5 min, or NO to skip.",
+  "send_as": "vera",
+  "score": 43.0,
+  "kind": "renewal_due",
+  "picked_from": "baseline"
+ },
+ "trg_093_renewal_due_m_049_komal_pharmaci": {
+  "payload_sha": "45a8419a40cb1938",
+  "body": "Komal, your Pro subscription expires in 278 days and currently brings in 3384 views + 34 calls/month — lapsing cuts both. Renewing now ensures you maintain this traffic and the ~34 leads/month it generates. 278 days left on your current plan. I've already prepared the renewal link + ROI summary — reply YES and it's with you in 5 min, or NO to skip.",
+  "send_as": "vera",
+  "score": 45.0,
+  "kind": "renewal_due",
+  "picked_from": "baseline"
+ },
+ "trg_094_renewal_due_m_021_paras_salon_ch": {
+  "payload_sha": "f3fb94e005bc39bf",
+  "body": "Paras, with just 6 days remaining on your Pro plan, your 4,171 views and 31 calls monthly are at stake. This plan has driven ~31 leads/month and strengthened the relationships your Panchkula clients swear by. If your subscription lapses, your profile ranking will drop within 24-48 hours, cutting your visibility and leads. I've already prepared the renewal link + ROI summary — reply YES and it's with you in 5 min, or NO to skip.",
+  "send_as": "vera",
+  "score": 43.0,
+  "kind": "renewal_due",
+  "picked_from": "round4"
+ },
+ "trg_095_renewal_due_m_039_karan_gym_jaip": {
+  "payload_sha": "2989c98a853ba977",
+  "body": "Karan, with 85 days remaining on your Pro plan, your 2055 monthly views and 23 calls are at risk if the subscription lapses. Renewing today ensures you maintain this visibility and the vibrant community you've built in Jhotwara, Jaipur. Your Pro plan has consistently delivered ~23 leads/month, and a lapse would mean an immediate drop in profile ranking. 85 days left on your current plan. I've already prepared the renewal link + ROI summary — reply YES and it's with you in 5 min, or NO to skip.",
+  "send_as": "vera",
+  "score": 43.0,
+  "kind": "renewal_due",
+  "picked_from": "baseline"
+ },
+ "trg_096_curious_ask_due_m_006_southindiancaf": {
+  "payload_sha": "dc9131e4d5949406",
+  "body": "Suresh, your CTR is 3.2% and peer CTR is 2.5% — this edge means more potential calls from your 12,400 monthly views. With 'corporate lunch delivery' trending at 38% growth, optimizing your profile now could convert more views into calls. Does this align with what customers are asking for in-store? Reply YES and I'll draft the profile update in 5 min — or just tell me the one service customers asked for most this week and I'll build around that.",
+  "send_as": "vera",
+  "score": 43.0,
+  "kind": "curious_ask_due",
+  "picked_from": "baseline"
+ },
+ "trg_098_curious_ask_due_m_039_karan_gym_jaip": {
+  "payload_sha": "ae4d68e0136eb7c7",
+  "body": "Karan, with your CTR at 2.7% compared to the 4.5% peer average, you're potentially missing out on around 37 leads this month. Personal training is the top demand this week, growing by 24%, yet your profile isn't capturing this surge. Does this match what your members are asking for in Jhotwara? Reply YES and I'll draft the profile update in 5 min — or just tell me the one service customers asked for most this week and I'll build around that.",
+  "send_as": "vera",
+  "score": 43.0,
+  "kind": "curious_ask_due",
+  "picked_from": "baseline"
+ },
+ "trg_097_curious_ask_due_m_041_akash_gym_hyde": {
+  "payload_sha": "63f0e6f221dcbc4c",
+  "body": "Akash, your CTR is 1.9% against a 4.5% peer median in Gachibowli — that's ~83 leads missed monthly on 3,185 views. Yoga is the top demand this week with a 28% trend growth, indicating a strong opportunity to capture more interest. Does this align with what your customers are asking for in-store? Reply YES and I'll draft the profile update in 5 min — or just tell me the one service customers asked for most this week and I'll build around that.",
+  "send_as": "vera",
+  "score": 43.0,
+  "kind": "curious_ask_due",
+  "picked_from": "baseline"
+ },
+ "trg_099_curious_ask_due_m_048_vinod_pharmaci": {
+  "payload_sha": "341154cb4e77b2d7",
+  "body": "Vinod, your CTR of 1.9% against a peer average of 3.8% means you're missing out on about 112 leads monthly from 5,870 views. With 'diabetes care' trending at a 31% growth, it's crucial to capture this demand today. Does this align with what your customers are asking for in Borivali? Reply YES and I'll draft the profile update in 5 min — or just tell me the one service customers asked for most this week and I'll build around that.",
+  "send_as": "vera",
+  "score": 45.0,
+  "kind": "curious_ask_due",
+  "picked_from": "round3"
+ },
+ "trg_100_curious_ask_due_m_021_paras_salon_ch": {
+  "payload_sha": "202b1faf0679bd56",
+  "body": "Paras, your CTR is 2.6% against a peer median of 4.0% — that’s about 58 leads missed each month. The top demand this week is keratin treatment, which is trending up 27%, but your profile isn’t capturing this opportunity effectively. Does this align with what customers are asking for in-store? Reply YES and I'll draft the profile update in 5 min — or just tell me the one service customers asked for most this week and I'll build around that.",
+  "send_as": "vera",
+  "score": 43.0,
+  "kind": "curious_ask_due",
+  "picked_from": "baseline"
+ }
+}

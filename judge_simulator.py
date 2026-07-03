@@ -21,7 +21,8 @@ Author: magicpin AI Challenge Team
 # =============================================================================
 
 # Your bot's URL (where your bot is running)
-BOT_URL = "http://localhost:8080"
+import os as _os_url
+BOT_URL = _os_url.environ.get("BOT_URL", "http://localhost:8080")
 
 # Choose your LLM provider: "openai", "anthropic", "gemini", "deepseek", "groq", "ollama", "openrouter"
 LLM_PROVIDER = "openai"
@@ -869,6 +870,34 @@ class JudgeSimulator:
         score = self.scorer.score(action, category, merchant, trigger, customer)
         self.all_scores.append(score)
 
+        # Append full per-message record for offline analysis
+        log_path = os.environ.get("JUDGE_LOG", "")
+        if log_path:
+            with open(log_path, "a") as _f:
+                _f.write(json.dumps({
+                    "trigger_id": tid, "trigger_kind": trigger.get("kind", ""),
+                    "merchant_id": mid, "customer_id": cid,
+                    "category": merchant.get("category_slug", ""),
+                    "body": action.get("body", ""), "cta": action.get("cta"),
+                    "send_as": action.get("send_as"),
+                    "total": score.total,
+                    "scores": {
+                        "specificity": score.specificity,
+                        "category_fit": score.category_fit,
+                        "merchant_fit": score.merchant_fit,
+                        "decision_quality": score.decision_quality,
+                        "engagement": score.engagement_compulsion,
+                    },
+                    "reasons": {
+                        "specificity": score.specificity_reason,
+                        "category_fit": score.category_fit_reason,
+                        "merchant_fit": score.merchant_fit_reason,
+                        "decision_quality": score.decision_quality_reason,
+                        "engagement": score.engagement_reason,
+                    },
+                    "hint": score.hint,
+                }, ensure_ascii=False) + "\n")
+
         body = action.get("body", "")[:50]
         print(f"\n{Colors.CYAN}Message:{Colors.RESET} \"{body}...\"")
 
@@ -909,27 +938,26 @@ class JudgeSimulator:
         print_section("FINAL SUMMARY")
 
         n = len(self.all_scores)
-        avg = ScoreResult(
-            specificity=sum(s.specificity for s in self.all_scores) // n,
-            category_fit=sum(s.category_fit for s in self.all_scores) // n,
-            merchant_fit=sum(s.merchant_fit for s in self.all_scores) // n,
-            decision_quality=sum(s.decision_quality for s in self.all_scores) // n,
-            engagement_compulsion=sum(s.engagement_compulsion for s in self.all_scores) // n,
-            penalties=sum(s.penalties for s in self.all_scores)
-        )
+        # Exact per-dimension means (the challenge defines the final score as the
+        # average of the 5 dimension averages — integer flooring under-reported it)
+        exact = {
+            "Avg Specificity":      sum(s.specificity for s in self.all_scores) / n,
+            "Avg Category Fit":     sum(s.category_fit for s in self.all_scores) / n,
+            "Avg Merchant Fit":     sum(s.merchant_fit for s in self.all_scores) / n,
+            "Avg Decision Quality": sum(s.decision_quality for s in self.all_scores) / n,
+            "Avg Engagement":       sum(s.engagement_compulsion for s in self.all_scores) / n,
+        }
 
         print_info(f"Messages scored: {n}\n")
 
-        print_score_bar("Avg Specificity", avg.specificity)
-        print_score_bar("Avg Category Fit", avg.category_fit)
-        print_score_bar("Avg Merchant Fit", avg.merchant_fit)
-        print_score_bar("Avg Decision Quality", avg.decision_quality)
-        print_score_bar("Avg Engagement", avg.engagement_compulsion)
+        for label, value in exact.items():
+            print_score_bar(label, round(value))
+            print(f"    {Colors.DIM}exact: {value:.2f}{Colors.RESET}")
 
-        total = avg.total
+        total = sum(exact.values()) - sum(s.penalties for s in self.all_scores) / n
         pct = (total / 50) * 100
 
-        print(f"\n{Colors.BOLD}  AVERAGE SCORE: {total}/50 ({pct:.0f}%){Colors.RESET}")
+        print(f"\n{Colors.BOLD}  AVERAGE SCORE: {total:.1f}/50 ({pct:.1f}%){Colors.RESET}")
 
         if pct >= 80:
             print(f"\n  {Colors.GREEN}EXCELLENT{Colors.RESET}")

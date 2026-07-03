@@ -118,8 +118,10 @@ def _build_yes_response(conv: ConversationState, merchant: dict, category: dict,
 
     else:
         if lang == "hi_en":
-            return f"Done! Proceed kar raha hoon. Aapko update deta rahoonga. {name}, kuch aur chahiye?"
-        return f"Done! Proceeding now. I'll keep you updated. Anything else you need, {name}?"
+            return ("Done! Proceed kar raha hoon. Aapko update deta rahoonga. "
+                    + (f"{name}, kuch aur chahiye?" if name else "Kuch aur chahiye?"))
+        return ("Done! Proceeding now. I'll keep you updated. "
+                + (f"Anything else you need, {name}?" if name else "Anything else you need?"))
 
 
 # ── Question answerer ──────────────────────────────────────────────────────────
